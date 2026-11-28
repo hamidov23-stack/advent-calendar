@@ -39,7 +39,6 @@
       position: relative;
     }
 
-    /* Paper-cut winter landscape layers */
     .paper-landscape {
       position: fixed;
       inset: 0;
@@ -83,7 +82,6 @@
       100% { transform: translateX(1.5%) translateY(-6px); }
     }
 
-    /* Paper-cut pine trees & clouds */
     .paper-tree {
       position: absolute;
       bottom: 18%;
@@ -146,7 +144,6 @@
       100% { transform: translateX(24px); }
     }
 
-    /* Gentle falling snow & romantic sparkles */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -258,7 +255,6 @@
       font-weight: 600;
     }
 
-    /* Paper-cut cards grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
@@ -378,7 +374,6 @@
       font-weight: 500;
     }
 
-    /* Romantic Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -710,6 +705,7 @@
 
   <script>
     const DEFAULT_SONG = "song.mp3";
+    const BG_SONG = "song3.mp3";
 
     const ENTRIES = [
       { id: "nov-24", day: 24, month: "Noyabr", year: 2026, title: "İlk qutu açıldı 🤍", song: DEFAULT_SONG,
@@ -831,6 +827,31 @@
     const audioBoxEl = document.getElementById("audioBox");
     const audioPlayerEl = document.getElementById("audioPlayer");
     const heartLayerEl = document.getElementById("heartLayer");
+
+    // Background song (song3.mp3) - loops forever and resumes where left off
+    const bgPlayer = new Audio(BG_SONG);
+    bgPlayer.loop = true;
+    bgPlayer.preload = "auto";
+    bgPlayer.volume = 0.45;
+
+    function startBgMusic() {
+      if (!modalBackdrop.classList.contains("active") || !audioPlayerEl.getAttribute("src")) {
+        bgPlayer.play().catch(() => {});
+      }
+    }
+
+    function pauseBgMusic() {
+      bgPlayer.pause();
+    }
+
+    // Unlock background audio on first user interaction if browser initially blocked autoplay
+    function unlockBgOnFirstGesture() {
+      startBgMusic();
+      window.removeEventListener("pointerdown", unlockBgOnFirstGesture);
+      window.removeEventListener("keydown", unlockBgOnFirstGesture);
+    }
+    window.addEventListener("pointerdown", unlockBgOnFirstGesture, { passive: true });
+    window.addEventListener("keydown", unlockBgOnFirstGesture, { passive: true });
 
     let activeTwoChoiceEntry = null;
     let activeSealedEntry = null;
@@ -1001,6 +1022,7 @@
       }
 
       if (entry.song) {
+        pauseBgMusic();
         audioBoxEl.style.display = "block";
         if (audioPlayerEl.getAttribute("src") !== entry.song) {
           audioPlayerEl.src = entry.song;
@@ -1011,6 +1033,7 @@
         audioPlayerEl.pause();
         audioPlayerEl.removeAttribute("src");
         audioBoxEl.style.display = "none";
+        startBgMusic();
       }
 
       modalBox.classList.remove("gift-pop");
@@ -1033,6 +1056,8 @@
       modalBackdrop.classList.remove("active");
       audioPlayerEl.pause();
       audioPlayerEl.currentTime = 0;
+      audioPlayerEl.removeAttribute("src");
+      startBgMusic();
     }
 
     function renderGrid() {
@@ -1109,6 +1134,7 @@
 
     initSnowflakes();
     renderGrid();
+    startBgMusic();
 
     setInterval(() => {
       renderGrid();
