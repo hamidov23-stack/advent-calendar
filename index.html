@@ -281,7 +281,6 @@
       font-weight: 600;
     }
 
-    /* Mobile-first responsive cards grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -424,11 +423,10 @@
       font-weight: 500;
     }
 
-    /* Phone-friendly Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 14, 26, 0.78);
+      background: rgba(10, 14, 26, 0.76);
       backdrop-filter: blur(9px);
       display: none;
       align-items: center;
@@ -679,6 +677,7 @@
       display: block;
     }
 
+    /* Continuous romantic animations above modal while note is open */
     .heart-burst-layer {
       pointer-events: none;
       position: fixed;
@@ -691,24 +690,25 @@
       position: absolute;
       font-size: 1.35rem;
       opacity: 0;
-      animation: floatUpHeart 1.8s ease-out forwards;
+      will-change: transform, opacity;
+      animation: floatUpHeart 2.4s ease-out forwards;
     }
 
     .floating-heart.romantic-big {
       font-size: 1.85rem;
-      animation: floatUpRomantic 2.8s ease-out forwards;
+      animation: floatUpRomantic 2.9s ease-out forwards;
     }
 
     @keyframes floatUpHeart {
-      0% { opacity: 0; transform: translate(0, 0) scale(0.45) rotate(0deg); }
-      18% { opacity: 1; transform: translate(calc(var(--dx) * 0.25), -28px) scale(1.18) rotate(var(--rot)); }
-      100% { opacity: 0; transform: translate(var(--dx), -170px) scale(0.88) rotate(calc(var(--rot) * 1.6)); }
+      0% { opacity: 0; transform: translate(0, 12px) scale(0.45) rotate(0deg); }
+      20% { opacity: 0.96; transform: translate(calc(var(--dx) * 0.25), -32px) scale(1.16) rotate(var(--rot)); }
+      100% { opacity: 0; transform: translate(var(--dx), -210px) scale(0.9) rotate(calc(var(--rot) * 1.6)); }
     }
 
     @keyframes floatUpRomantic {
       0% { opacity: 0; transform: translate(0, 20px) scale(0.4) rotate(0deg); }
       16% { opacity: 1; transform: translate(calc(var(--dx) * 0.25), -35px) scale(1.25) rotate(var(--rot)); }
-      70% { opacity: 0.92; }
+      72% { opacity: 0.92; }
       100% { opacity: 0; transform: translate(var(--dx), -260px) scale(0.95) rotate(calc(var(--rot) * 1.8)); }
     }
   </style>
@@ -933,6 +933,7 @@
 
     let activeTwoChoiceEntry = null;
     let activeSealedEntry = null;
+    let noteHeartLoopTimer = null;
 
     function initDistantLights() {
       const spots = [
@@ -1016,41 +1017,39 @@
     function spawnHearts(isRomanticFinal = false) {
       const hearts = isRomanticFinal
         ? ["🤍", "❤️", "💖", "✨", "💕", "🥂"]
-        : ["🤍", "♥", "✨"];
-      const count = isRomanticFinal ? 28 : 12;
+        : ["🤍", "♥", "💖", "✨"];
+      const count = isRomanticFinal ? 18 : 9;
 
       for (let i = 0; i < count; i++) {
         const el = document.createElement("span");
         el.className = isRomanticFinal ? "floating-heart romantic-big" : "floating-heart";
         el.textContent = hearts[i % hearts.length];
-        el.style.left = `${14 + Math.random() * 72}%`;
-        el.style.top = `${42 + Math.random() * 34}%`;
-        el.style.setProperty("--dx", `${(Math.random() - 0.5) * (isRomanticFinal ? 240 : 160)}px`);
+        el.style.left = `${10 + Math.random() * 80}%`;
+        el.style.top = `${45 + Math.random() * 42}%`;
+        el.style.setProperty("--dx", `${(Math.random() - 0.5) * (isRomanticFinal ? 220 : 140)}px`);
         el.style.setProperty("--rot", `${(Math.random() - 0.5) * 50}deg`);
-        el.style.animationDelay = `${i * (isRomanticFinal ? 0.06 : 0.05)}s`;
+        el.style.animationDelay = `${i * 0.06}s`;
         heartLayerEl.appendChild(el);
-        setTimeout(() => el.remove(), isRomanticFinal ? 2900 : 1900);
+        setTimeout(() => el.remove(), isRomanticFinal ? 3000 : 2500);
       }
     }
 
-    let romanticLoopTimer = null;
-
-    function startRomanticShower() {
-      stopRomanticShower();
-      spawnHearts(true);
-      romanticLoopTimer = setInterval(() => {
-        if (!modalBackdrop.classList.contains("active") || !modalBox.classList.contains("jan1-mode")) {
-          stopRomanticShower();
+    function startNoteHeartLoop(isRomanticFinal = false) {
+      stopNoteHeartLoop();
+      spawnHearts(isRomanticFinal);
+      noteHeartLoopTimer = setInterval(() => {
+        if (!modalBackdrop.classList.contains("active")) {
+          stopNoteHeartLoop();
           return;
         }
-        spawnHearts(true);
-      }, 1500);
+        spawnHearts(isRomanticFinal);
+      }, isRomanticFinal ? 1400 : 1200);
     }
 
-    function stopRomanticShower() {
-      if (romanticLoopTimer) {
-        clearInterval(romanticLoopTimer);
-        romanticLoopTimer = null;
+    function stopNoteHeartLoop() {
+      if (noteHeartLoopTimer) {
+        clearInterval(noteHeartLoopTimer);
+        noteHeartLoopTimer = null;
       }
     }
 
@@ -1119,11 +1118,10 @@
 
       if (entry.isSecretJan1) {
         modalBox.classList.add("jan1-mode");
-        startRomanticShower();
+        startNoteHeartLoop(true);
       } else {
         modalBox.classList.remove("jan1-mode");
-        stopRomanticShower();
-        spawnHearts(false);
+        startNoteHeartLoop(false);
       }
 
       if (entry.song) {
@@ -1152,7 +1150,7 @@
     }
 
     function closeModal() {
-      stopRomanticShower();
+      stopNoteHeartLoop();
       activeTwoChoiceEntry = null;
       activeSealedEntry = null;
       choiceBoxEl.classList.remove("active");
