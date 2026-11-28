@@ -9,18 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sky-top: #182338;
-      --sky-mid: #283655;
-      --rose-blush: #f7c6d4;
-      --cream-snow: #fff8fa;
-      --ice-mist: #dcebf7;
-      --plum-ink: #231629;
-      --plum-muted: rgba(35, 22, 41, 0.72);
-      --rose-accent: #d86c8a;
-      --gold-warm: #e6b97a;
-      --card-surface: rgba(255, 250, 252, 0.84);
-      --card-open-surface: linear-gradient(150deg, rgba(255, 232, 240, 0.94), rgba(255, 246, 232, 0.92));
-      --modal-surface: #21152b;
+      --dusk-top: #0b1220;
+      --dusk-mid: #17243b;
+      --dusk-low: #2c2d48;
+      --mist-rose: rgba(242, 198, 210, 0.16);
+      --card-surface: rgba(248, 244, 247, 0.84);
+      --card-open-surface: linear-gradient(155deg, rgba(255, 236, 242, 0.94), rgba(248, 240, 232, 0.92));
+      --ink-dark: #1d1524;
+      --ink-muted: rgba(29, 21, 36, 0.68);
+      --accent-rose: #c95d7b;
+      --accent-gold: #e8be82;
+      --modal-surface: #181324;
     }
 
     * {
@@ -32,14 +31,18 @@
     body {
       min-height: 100vh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--plum-ink);
-      background: linear-gradient(175deg, var(--sky-top) 0%, var(--sky-mid) 46%, #4a4368 100%);
+      color: #f8f3f7;
+      background:
+        radial-gradient(ellipse at 72% 18%, rgba(232, 190, 130, 0.12), transparent 42%),
+        radial-gradient(ellipse at 22% 28%, rgba(145, 178, 214, 0.14), transparent 48%),
+        linear-gradient(180deg, var(--dusk-top) 0%, var(--dusk-mid) 52%, var(--dusk-low) 100%);
       padding: 36px 18px 130px;
       overflow-x: hidden;
       position: relative;
     }
 
-    .paper-landscape {
+    /* Realistic layered winter dusk landscape */
+    .winter-scenery {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -47,103 +50,111 @@
       overflow: hidden;
     }
 
-    .paper-layer {
+    /* Soft moonlight / dusk glow */
+    .moon-glow {
       position: absolute;
-      left: -8%;
-      right: -8%;
+      top: 7%;
+      right: 14%;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(252, 236, 206, 0.24) 0%, rgba(232, 190, 130, 0.06) 45%, transparent 72%);
+      filter: blur(8px);
+      animation: moonBreathe 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes moonBreathe {
+      0% { transform: scale(0.96); opacity: 0.78; }
+      100% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Distant mountain ridges & forest silhouette */
+    .horizon-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
       bottom: 0;
-      border-radius: 55% 45% 0 0 / 120px 150px 0 0;
-      box-shadow: 0 -10px 28px rgba(10, 14, 28, 0.28);
-      animation: hillSway 12s ease-in-out infinite alternate;
+      width: 100%;
+      height: 58vh;
+      min-height: 320px;
     }
 
-    .paper-layer.back-hill {
-      height: 54%;
-      background: linear-gradient(180deg, #7fb3c8 0%, #5c8ea8 100%);
-      animation-duration: 14s;
+    .ridge-far {
+      animation: ridgeDriftSlow 22s ease-in-out infinite alternate;
+      transform-origin: center bottom;
     }
 
-    .paper-layer.mid-hill {
-      height: 40%;
-      border-radius: 40% 60% 0 0 / 140px 110px 0 0;
-      background: linear-gradient(180deg, #f5dce6 0%, #e4bfd0 100%);
-      animation-duration: 11s;
+    .ridge-mid {
+      animation: ridgeDriftMid 16s ease-in-out infinite alternate;
+      transform-origin: center bottom;
     }
 
-    .paper-layer.front-snow {
-      height: 26%;
-      border-radius: 62% 38% 0 0 / 90px 120px 0 0;
-      background: linear-gradient(180deg, #fff9fb 0%, #f4e6ee 100%);
-      animation-duration: 9s;
+    @keyframes ridgeDriftSlow {
+      0% { transform: translateX(-1.2%); }
+      100% { transform: translateX(1.2%); }
     }
 
-    @keyframes hillSway {
-      0% { transform: translateX(-1.5%) translateY(0); }
-      100% { transform: translateX(1.5%) translateY(-6px); }
+    @keyframes ridgeDriftMid {
+      0% { transform: translateX(1.4%); }
+      100% { transform: translateX(-1.4%); }
     }
 
-    .paper-tree {
+    /* Drifting winter mist bands */
+    .mist-band {
       position: absolute;
-      bottom: 18%;
-      width: 0;
-      height: 0;
-      border-left: var(--tw, 24px) solid transparent;
-      border-right: var(--tw, 24px) solid transparent;
-      border-bottom: var(--th, 68px) solid var(--tc, #4f8a7b);
-      filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.14));
+      left: -20%;
+      width: 140%;
+      height: 110px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(222, 228, 245, 0.06) 25%,
+        rgba(245, 214, 224, 0.09) 50%,
+        rgba(210, 224, 242, 0.06) 75%,
+        transparent 100%
+      );
+      filter: blur(22px);
+      animation: mistFlow 28s linear infinite alternate;
     }
 
-    .paper-tree::after {
-      content: "";
+    .mist-band.m1 {
+      bottom: 24%;
+      animation-duration: 28s;
+    }
+
+    .mist-band.m2 {
+      bottom: 12%;
+      height: 130px;
+      animation-duration: 36s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes mistFlow {
+      0% { transform: translateX(-4%); opacity: 0.55; }
+      50% { opacity: 0.9; }
+      100% { transform: translateX(4%); opacity: 0.6; }
+    }
+
+    /* Subtle distant village / warm winter lights */
+    .distant-lights {
       position: absolute;
-      top: calc(var(--th, 68px) * 0.36);
-      left: calc(var(--tw, 24px) * -0.82);
-      width: 0;
-      height: 0;
-      border-left: calc(var(--tw, 24px) * 0.82) solid transparent;
-      border-right: calc(var(--tw, 24px) * 0.82) solid transparent;
-      border-bottom: calc(var(--th, 68px) * 0.62) solid var(--tc, #4f8a7b);
+      inset: 0;
     }
 
-    .paper-cloud {
-      position: absolute;
-      top: var(--ct, 9%);
-      left: var(--cl, 10%);
-      width: 110px;
-      height: 34px;
-      border-radius: 999px;
-      background: rgba(255, 248, 251, 0.82);
-      box-shadow: 0 8px 20px rgba(15, 20, 38, 0.16);
-      animation: cloudDrift var(--cd, 26s) linear infinite alternate;
-    }
-
-    .paper-cloud::before,
-    .paper-cloud::after {
-      content: "";
+    .twinkle-dot {
       position: absolute;
       border-radius: 50%;
-      background: inherit;
+      background: #ffe8c2;
+      box-shadow: 0 0 8px rgba(255, 220, 165, 0.75);
+      animation: dotSoftPulse ease-in-out infinite alternate;
     }
 
-    .paper-cloud::before {
-      width: 46px;
-      height: 46px;
-      top: -22px;
-      left: 16px;
+    @keyframes dotSoftPulse {
+      0% { opacity: 0.2; transform: scale(0.85); }
+      100% { opacity: 0.85; transform: scale(1.15); }
     }
 
-    .paper-cloud::after {
-      width: 34px;
-      height: 34px;
-      top: -14px;
-      right: 18px;
-    }
-
-    @keyframes cloudDrift {
-      0% { transform: translateX(-18px); }
-      100% { transform: translateX(24px); }
-    }
-
+    /* Fine realistic snow & frost dust */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -152,28 +163,27 @@
       overflow: hidden;
     }
 
-    .flake {
+    .snow-speck {
       position: absolute;
-      top: -20px;
-      color: #fff;
-      text-shadow: 0 0 8px rgba(255, 224, 236, 0.8);
-      user-select: none;
-      animation: flakeFall linear infinite;
+      top: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, rgba(235, 242, 255, 0.7) 70%, transparent 100%);
+      animation: snowDescend linear infinite;
     }
 
-    @keyframes flakeFall {
+    @keyframes snowDescend {
       0% {
-        transform: translateY(-10px) translateX(0) rotate(0deg);
+        transform: translateY(-10px) translateX(0);
         opacity: 0;
       }
-      15% {
-        opacity: var(--fl-op, 0.78);
+      12% {
+        opacity: var(--sp-op, 0.65);
       }
-      85% {
-        opacity: var(--fl-op, 0.78);
+      88% {
+        opacity: var(--sp-op, 0.65);
       }
       100% {
-        transform: translateY(106vh) translateX(var(--fl-sway, 36px)) rotate(320deg);
+        transform: translateY(105vh) translateX(var(--sp-drift, 32px));
         opacity: 0;
       }
     }
@@ -192,7 +202,7 @@
     }
 
     @keyframes headerRise {
-      0% { opacity: 0; transform: translateY(-14px); }
+      0% { opacity: 0; transform: translateY(-12px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
@@ -200,27 +210,27 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.76rem;
-      letter-spacing: 0.15em;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #6b2d44;
-      background: rgba(255, 246, 250, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: var(--accent-gold);
+      background: rgba(20, 28, 46, 0.62);
+      border: 1px solid rgba(232, 190, 130, 0.28);
       padding: 7px 16px;
       border-radius: 999px;
       margin-bottom: 12px;
-      box-shadow: 0 6px 20px rgba(15, 20, 40, 0.22);
+      backdrop-filter: blur(10px);
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 5.8vw, 3.75rem);
+      font-size: clamp(2.45rem, 5.8vw, 3.8rem);
       font-weight: 600;
       font-style: italic;
       line-height: 1.08;
       margin-bottom: 10px;
       color: #fff9fb;
-      text-shadow: 0 6px 24px rgba(18, 22, 44, 0.45);
+      text-shadow: 0 6px 26px rgba(6, 10, 20, 0.55);
     }
 
     .subtitle {
@@ -228,9 +238,9 @@
       margin: 0 auto 18px;
       font-family: 'Lora', Georgia, serif;
       font-size: 0.97rem;
-      line-height: 1.68;
-      color: rgba(255, 248, 252, 0.9);
-      text-shadow: 0 2px 12px rgba(15, 20, 40, 0.35);
+      line-height: 1.72;
+      color: rgba(244, 238, 246, 0.84);
+      text-shadow: 0 2px 12px rgba(6, 10, 20, 0.45);
     }
 
     .status-bar {
@@ -239,22 +249,24 @@
       justify-content: center;
       gap: 10px;
       font-size: 0.83rem;
-      color: var(--plum-ink);
+      color: var(--ink-dark);
     }
 
     .pill {
-      background: rgba(255, 250, 252, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: rgba(248, 244, 248, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       padding: 8px 16px;
       border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(15, 20, 40, 0.16);
+      box-shadow: 0 8px 22px rgba(8, 12, 24, 0.25);
+      backdrop-filter: blur(8px);
     }
 
     .pill strong {
-      color: var(--rose-accent);
+      color: var(--accent-rose);
       font-weight: 600;
     }
 
+    /* Cards Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
@@ -276,47 +288,49 @@
       min-height: 132px;
       padding: 14px 15px;
       border-radius: 18px;
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       background: var(--card-surface);
-      color: var(--plum-ink);
+      color: var(--ink-dark);
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(24, 28, 52, 0.2), inset 0 1px 0 #fff;
-      transition: transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease;
+      box-shadow: 0 12px 28px rgba(8, 12, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      transition: transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease, border-color 0.28s ease;
       overflow: hidden;
     }
 
     .day-card:hover:not(.locked) {
-      transform: translateY(-6px) scale(1.025);
-      box-shadow: 0 16px 32px rgba(216, 108, 138, 0.28), inset 0 1px 0 #fff;
+      transform: translateY(-6px) scale(1.02);
+      border-color: #fff;
+      box-shadow: 0 18px 36px rgba(201, 93, 123, 0.32), inset 0 1px 0 #fff;
     }
 
     .day-card.opened {
       background: var(--card-open-surface);
-      border-color: #f4b8cb;
+      border-color: rgba(235, 178, 198, 0.9);
     }
 
     .day-card.today:not(.locked) {
-      border-color: var(--rose-accent);
+      border-color: var(--accent-rose);
       animation: todayCardPulse 2.8s ease-in-out infinite;
     }
 
     @keyframes todayCardPulse {
-      0%, 100% { box-shadow: 0 10px 24px rgba(216, 108, 138, 0.25), 0 0 0 2px rgba(216, 108, 138, 0.28); }
-      50% { box-shadow: 0 14px 32px rgba(216, 108, 138, 0.42), 0 0 0 4px rgba(247, 198, 212, 0.55); }
+      0%, 100% { box-shadow: 0 12px 28px rgba(201, 93, 123, 0.28), 0 0 0 2px rgba(201, 93, 123, 0.35); }
+      50% { box-shadow: 0 16px 36px rgba(201, 93, 123, 0.42), 0 0 0 4px rgba(232, 190, 130, 0.45); }
     }
 
     .day-card.locked {
-      background: rgba(240, 246, 252, 0.58);
-      border-color: rgba(255, 255, 255, 0.7);
-      opacity: 0.72;
+      background: rgba(232, 238, 248, 0.52);
+      border-color: rgba(255, 255, 255, 0.45);
+      opacity: 0.68;
       cursor: not-allowed;
     }
 
     .day-card.secret-reveal {
-      background: linear-gradient(145deg, #fff0f5, #fff7e6);
-      border-color: var(--gold-warm);
-      box-shadow: 0 14px 34px rgba(216, 108, 138, 0.35);
+      background: linear-gradient(145deg, #fff2f6, #fff7ea);
+      border-color: var(--accent-gold);
+      box-shadow: 0 14px 36px rgba(201, 93, 123, 0.38);
     }
 
     .card-top {
@@ -326,22 +340,22 @@
       gap: 6px;
       font-size: 0.72rem;
       letter-spacing: 0.09em;
-      color: var(--plum-muted);
+      color: var(--ink-muted);
       font-weight: 600;
     }
 
     .day-card.today:not(.locked) .card-top span:first-child {
-      color: var(--rose-accent);
+      color: var(--accent-rose);
     }
 
     .gift-icon {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       line-height: 1;
       transition: transform 0.25s ease;
     }
 
     .day-card:hover:not(.locked) .gift-icon {
-      transform: scale(1.18) rotate(8deg);
+      transform: scale(1.16) rotate(8deg);
     }
 
     .day-num {
@@ -350,19 +364,19 @@
       font-weight: 700;
       line-height: 1.05;
       margin: 6px 0 2px;
-      color: var(--plum-ink);
+      color: var(--ink-dark);
     }
 
     .day-month {
       font-family: 'Lora', Georgia, serif;
       font-style: italic;
       font-size: 0.8rem;
-      color: #9e4763;
+      color: #8f3f59;
     }
 
     .card-footer {
       font-size: 0.73rem;
-      color: var(--plum-muted);
+      color: var(--ink-muted);
       margin-top: 8px;
       white-space: nowrap;
       overflow: hidden;
@@ -370,14 +384,15 @@
     }
 
     .day-card.opened .card-footer {
-      color: var(--rose-accent);
+      color: var(--accent-rose);
       font-weight: 500;
     }
 
+    /* Romantic Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 12, 24, 0.76);
+      background: rgba(10, 12, 22, 0.78);
       backdrop-filter: blur(9px);
       display: none;
       align-items: center;
@@ -396,12 +411,12 @@
       width: 100%;
       max-width: 500px;
       background:
-        radial-gradient(circle at top right, rgba(247, 198, 212, 0.16), transparent 50%),
+        radial-gradient(circle at top right, rgba(232, 190, 130, 0.14), transparent 50%),
         var(--modal-surface);
-      border: 1.5px solid rgba(255, 224, 236, 0.36);
+      border: 1.5px solid rgba(255, 224, 236, 0.34);
       border-radius: 26px;
       padding: 34px 26px 28px;
-      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.7);
       overflow: hidden;
     }
 
@@ -416,8 +431,8 @@
 
     .modal.jan1-mode {
       background: linear-gradient(160deg, #35162c, #181028 60%, #311b24);
-      border-color: var(--gold-warm);
-      box-shadow: 0 30px 90px rgba(216, 108, 138, 0.42);
+      border-color: var(--accent-gold);
+      box-shadow: 0 30px 90px rgba(201, 93, 123, 0.42);
     }
 
     .bg-year-2027 {
@@ -461,7 +476,7 @@
     }
 
     .close-btn:hover {
-      background: rgba(247, 198, 212, 0.26);
+      background: rgba(232, 190, 130, 0.25);
       transform: rotate(90deg);
     }
 
@@ -469,7 +484,7 @@
       font-family: 'Lora', Georgia, serif;
       font-style: italic;
       font-size: 0.84rem;
-      color: #f7d6a3;
+      color: var(--accent-gold);
       margin-bottom: 6px;
       padding-right: 36px;
     }
@@ -517,7 +532,7 @@
     .choice-btn {
       padding: 12px 14px;
       border-radius: 16px;
-      border: 1px solid rgba(247, 198, 212, 0.34);
+      border: 1px solid rgba(232, 190, 130, 0.34);
       background: rgba(255, 255, 255, 0.06);
       color: #fff;
       font-size: 0.86rem;
@@ -533,8 +548,8 @@
     }
 
     .choice-btn.selected {
-      background: linear-gradient(135deg, rgba(216, 108, 138, 0.36), rgba(230, 185, 122, 0.25));
-      border-color: #f7d6a3;
+      background: linear-gradient(135deg, rgba(201, 93, 123, 0.36), rgba(232, 190, 130, 0.25));
+      border-color: var(--accent-gold);
       color: #fff;
     }
 
@@ -543,7 +558,7 @@
       padding: 15px 16px;
       border-radius: 18px;
       background: rgba(247, 198, 212, 0.1);
-      border: 1px dashed rgba(247, 214, 163, 0.48);
+      border: 1px dashed rgba(232, 190, 130, 0.48);
       font-family: 'Lora', Georgia, serif;
       font-style: italic;
       font-size: 0.99rem;
@@ -583,8 +598,8 @@
       gap: 8px;
       padding: 11px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(247, 214, 163, 0.6);
-      background: linear-gradient(135deg, rgba(216, 108, 138, 0.32), rgba(230, 185, 122, 0.24));
+      border: 1px solid rgba(232, 190, 130, 0.6);
+      background: linear-gradient(135deg, rgba(201, 93, 123, 0.32), rgba(232, 190, 130, 0.24));
       color: #fff;
       font-family: 'Lora', Georgia, serif;
       font-style: italic;
@@ -599,7 +614,7 @@
 
     .audio-box {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(247, 198, 212, 0.26);
+      border: 1px solid rgba(232, 190, 130, 0.26);
       border-radius: 16px;
       padding: 10px 12px;
     }
@@ -645,17 +660,31 @@
   </style>
 </head>
 <body>
-  <div class="paper-landscape" aria-hidden="true">
-    <div class="paper-cloud" style="--ct: 9%; --cl: 8%; --cd: 28s;"></div>
-    <div class="paper-cloud" style="--ct: 16%; --cl: 72%; --cd: 34s;"></div>
-    <div class="paper-layer back-hill"></div>
-    <div class="paper-tree" style="--tw: 22px; --th: 62px; --tc: #4c8679; left: 10%; bottom: 26%;"></div>
-    <div class="paper-tree" style="--tw: 18px; --th: 50px; --tc: #5c998b; left: 14%; bottom: 25%;"></div>
-    <div class="paper-tree" style="--tw: 26px; --th: 74px; --tc: #4c8679; right: 11%; bottom: 27%;"></div>
-    <div class="paper-layer mid-hill"></div>
-    <div class="paper-tree" style="--tw: 24px; --th: 68px; --tc: #5f9684; left: 22%; bottom: 14%;"></div>
-    <div class="paper-tree" style="--tw: 28px; --th: 80px; --tc: #4f8272; right: 20%; bottom: 15%;"></div>
-    <div class="paper-layer front-snow"></div>
+  <div class="winter-scenery" aria-hidden="true">
+    <div class="moon-glow"></div>
+
+    <svg class="horizon-svg" viewBox="0 0 1440 520" preserveAspectRatio="none">
+      <!-- Distant misty mountains -->
+      <path class="ridge-far" fill="#23334f" fill-opacity="0.72"
+        d="M0,260 L160,165 L310,225 L490,120 L680,210 L860,135 L1060,215 L1250,145 L1440,210 L1440,520 L0,520 Z" />
+
+      <!-- Mid-distance snow-dusted range -->
+      <path class="ridge-mid" fill="#313d5c" fill-opacity="0.86"
+        d="M0,310 L210,235 L390,295 L610,205 L820,285 L1040,210 L1270,275 L1440,230 L1440,520 L0,520 Z" />
+
+      <!-- Soft twilight snow slope -->
+      <path fill="#454463" fill-opacity="0.92"
+        d="M0,365 Q360,310 720,355 T1440,335 L1440,520 L0,520 Z" />
+
+      <!-- Subtle dark pine silhouettes along lower slope -->
+      <path fill="#1b2236" fill-opacity="0.75"
+        d="M0,410 L60,370 L120,410 L170,360 L225,410 L285,375 L340,415 L1120,415 L1185,365 L1245,412 L1310,368 L1375,410 L1440,382 L1440,520 L0,520 Z" />
+    </svg>
+
+    <div class="mist-band m1"></div>
+    <div class="mist-band m2"></div>
+
+    <div class="distant-lights" id="distantLights"></div>
   </div>
 
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -665,7 +694,7 @@
     <header>
       <div class="eyebrow">❄️ 24 NOYABR — 31 DEKABR ✨</div>
       <h1>Hər Gün Sənə Doğru</h1>
-      <p class="subtitle">Qış mənzərəsində hər gün açılan kiçik bir xatirə, isti bir sətir və səni düşünən bir neçə söz.</p>
+      <p class="subtitle">Qış axşamının sakitliyində hər gün açılan kiçik bir xatirə, isti bir sətir və səni düşünən bir neçə söz.</p>
       <div class="status-bar">
         <div class="pill">Açılan: <strong id="openedCount">0</strong> / <strong id="totalCount">38</strong></div>
         <div class="pill" id="todayInfo">Bu gün: —</div>
@@ -805,6 +834,7 @@
     };
 
     const STORAGE_KEY = "advent_38_opened_v4";
+    const distantLightsEl = document.getElementById("distantLights");
     const snowLayerEl = document.getElementById("snowLayer");
     const gridEl = document.getElementById("calendarGrid");
     const openedCountEl = document.getElementById("openedCount");
@@ -828,7 +858,6 @@
     const audioPlayerEl = document.getElementById("audioPlayer");
     const heartLayerEl = document.getElementById("heartLayer");
 
-    // Background song (song3.mp3) - loops forever and resumes where left off
     const bgPlayer = new Audio(BG_SONG);
     bgPlayer.loop = true;
     bgPlayer.preload = "auto";
@@ -844,7 +873,6 @@
       bgPlayer.pause();
     }
 
-    // Unlock background audio on first user interaction if browser initially blocked autoplay
     function unlockBgOnFirstGesture() {
       startBgMusic();
       window.removeEventListener("pointerdown", unlockBgOnFirstGesture);
@@ -856,19 +884,38 @@
     let activeTwoChoiceEntry = null;
     let activeSealedEntry = null;
 
-    function initSnowflakes() {
-      const icons = ["❄", "❅", "✧", "🤍"];
-      for (let i = 0; i < 34; i++) {
-        const el = document.createElement("span");
-        el.className = "flake";
-        el.textContent = icons[i % icons.length];
-        el.style.fontSize = `${10 + Math.random() * 11}px`;
-        el.style.left = `${Math.random() * 100}%`;
-        el.style.animationDuration = `${9 + Math.random() * 12}s`;
-        el.style.animationDelay = `${-Math.random() * 16}s`;
-        el.style.setProperty("--fl-sway", `${(Math.random() - 0.5) * 90}px`);
-        el.style.setProperty("--fl-op", `${0.35 + Math.random() * 0.5}`);
-        snowLayerEl.appendChild(el);
+    function initDistantLights() {
+      const spots = [
+        [14, 68, 2.5], [19, 73, 2], [26, 66, 2.2], [38, 72, 2],
+        [58, 70, 2.4], [64, 75, 2], [74, 67, 2.6], [82, 73, 2],
+        [89, 69, 2.2], [47, 77, 1.8]
+      ];
+      spots.forEach(([x, y, size], idx) => {
+        const dot = document.createElement("span");
+        dot.className = "twinkle-dot";
+        dot.style.left = `${x}%`;
+        dot.style.top = `${y}%`;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.animationDuration = `${3.5 + (idx % 4) * 1.2}s`;
+        dot.style.animationDelay = `${idx * 0.5}s`;
+        distantLightsEl.appendChild(dot);
+      });
+    }
+
+    function initSnowSpecks() {
+      for (let i = 0; i < 42; i++) {
+        const speck = document.createElement("span");
+        speck.className = "snow-speck";
+        const px = 2 + Math.random() * 3.5;
+        speck.style.width = `${px}px`;
+        speck.style.height = `${px}px`;
+        speck.style.left = `${Math.random() * 100}%`;
+        speck.style.animationDuration = `${11 + Math.random() * 14}s`;
+        speck.style.animationDelay = `${-Math.random() * 18}s`;
+        speck.style.setProperty("--sp-drift", `${(Math.random() - 0.5) * 75}px`);
+        speck.style.setProperty("--sp-op", `${0.25 + Math.random() * 0.45}`);
+        snowLayerEl.appendChild(speck);
       }
     }
 
@@ -911,7 +958,7 @@
     function spawnHearts(isRomanticFinal = false) {
       const hearts = isRomanticFinal
         ? ["🤍", "❤️", "💖", "✨", "💕", "🥂"]
-        : ["🤍", "♥", "✨", "❄"];
+        : ["🤍", "♥", "✨"];
       const count = isRomanticFinal ? 28 : 12;
 
       for (let i = 0; i < count; i++) {
@@ -1132,7 +1179,8 @@
       }
     });
 
-    initSnowflakes();
+    initDistantLights();
+    initSnowSpecks();
     renderGrid();
     startBgMusic();
 
