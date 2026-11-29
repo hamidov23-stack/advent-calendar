@@ -474,7 +474,6 @@
       }
     }
 
-    /* Subtle inner lace/letter border */
     .modal::before {
       content: "";
       position: absolute;
@@ -492,6 +491,88 @@
     @keyframes loveLetterPop {
       0% { opacity: 0; transform: scale(0.86) translateY(18px) rotate(-1deg); }
       100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    /* Unique entrance animation for 30 November */
+    .modal.nov30-mode {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255, 226, 178, 0.32), transparent 52%),
+        radial-gradient(circle at 18% 85%, rgba(255, 175, 206, 0.28), transparent 55%),
+        linear-gradient(155deg, #692241 0%, #98325d 54%, #4f1d3b 100%);
+      border-color: #ffd8a8;
+      box-shadow:
+        0 28px 82px rgba(35, 8, 20, 0.78),
+        0 0 46px rgba(255, 204, 152, 0.36),
+        inset 0 1px 0 rgba(255, 245, 228, 0.55);
+    }
+
+    .modal.nov30-mode.gift-pop {
+      animation: nov30CurtainReveal 0.82s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes nov30CurtainReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.91) rotateX(10deg);
+        filter: blur(6px);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.015) rotateX(0deg);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+        filter: blur(0px);
+      }
+    }
+
+    .nov30-halo {
+      display: none;
+      position: absolute;
+      top: -55px;
+      left: 50%;
+      width: 240px;
+      height: 240px;
+      margin-left: -120px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255, 224, 178, 0.32) 70deg,
+        rgba(255, 176, 208, 0.26) 160deg,
+        transparent 240deg,
+        rgba(255, 224, 178, 0.28) 320deg,
+        transparent 360deg
+      );
+      filter: blur(14px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .modal.nov30-mode .nov30-halo {
+      display: block;
+      animation: haloSpinGlow 7s linear infinite;
+    }
+
+    @keyframes haloSpinGlow {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+
+    .modal.nov30-mode .modal-title {
+      animation: nov30TextSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .modal.nov30-mode .modal-text {
+      animation: nov30TextSlide 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    }
+
+    @keyframes nov30TextSlide {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
 
     .modal.jan1-mode {
@@ -521,7 +602,7 @@
       display: flex;
     }
 
-    .modal > *:not(.bg-year-2027) {
+    .modal > *:not(.bg-year-2027):not(.nov30-halo) {
       position: relative;
       z-index: 2;
     }
@@ -550,7 +631,6 @@
       transform: rotate(90deg);
     }
 
-    /* Edited romantic date badge */
     .modal-date {
       display: inline-flex;
       align-items: center;
@@ -740,6 +820,11 @@
       animation: floatUpRomantic 2.9s ease-out forwards;
     }
 
+    .floating-heart.nov30-spark {
+      font-size: 1.65rem;
+      animation: floatNov30Spark 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     @keyframes floatUpHeart {
       0% { opacity: 0; transform: translate(0, 12px) scale(0.45) rotate(0deg); }
       20% { opacity: 0.96; transform: translate(calc(var(--dx) * 0.25), -32px) scale(1.16) rotate(var(--rot)); }
@@ -751,6 +836,12 @@
       16% { opacity: 1; transform: translate(calc(var(--dx) * 0.25), -35px) scale(1.25) rotate(var(--rot)); }
       72% { opacity: 0.92; }
       100% { opacity: 0; transform: translate(var(--dx), -260px) scale(0.95) rotate(calc(var(--rot) * 1.8)); }
+    }
+
+    @keyframes floatNov30Spark {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.25) rotate(-25deg); }
+      22% { opacity: 1; transform: translate(calc(var(--dx) * 0.3), -40px) scale(1.3) rotate(var(--rot)); }
+      100% { opacity: 0; transform: translate(var(--dx), -225px) scale(0.85) rotate(calc(var(--rot) * 2)); }
     }
   </style>
 </head>
@@ -797,6 +888,7 @@
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
     <div class="modal" id="modalBox">
+      <div class="nov30-halo" aria-hidden="true"></div>
       <div class="bg-year-2027" aria-hidden="true">2027</div>
       <button class="close-btn" id="closeModal" aria-label="Bağla">×</button>
       <div class="modal-date" id="modalDate"></div>
@@ -846,8 +938,9 @@
         text: "Səndə ən xoşuma gələn şey o rahat, özün kimi olmağındır. Heç nəyi oynamırmış kimi görünürsən, o da adama yaxşı təsir edir.",
         sealedPreview: "Aşağıdakı işığa toxun — bu günə aid gizli sətir özü açılacaq.",
         sealedReveal: "Nə vaxt ürəyin sıxılsa və ya günün ağır keçsə, bil ki sənin rahatlığın və gülüşün hər zaman burda dəyərli görünür. Yaxşı ki varsan 🤍" },
-      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, title: "Noyabrın sonu", song: DEFAULT_SONG,
-        text: "Noyabr da belə getdi. Sabahdan dekabr başlayır — ilin ən səs-küylü, bir az da şirin ayı." },
+      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, title: "Noyabrın sonu", song: null,
+        isSpecialNov30: true,
+        text: "Noyabr bağlanır, amma sənlə başlayan bu kiçik hisslər hələ təzədir. Soyuq günlərdə belə səni düşünmək adamın içini isidir.." },
 
       { id: "dec-1", day: 1, month: "Dekabr", year: 2026, title: "Dekabr gəldi ✨", song: DEFAULT_SONG,
         text: "Xoş gəldin dekabr. İşıqlar, soyuq külək, isti çay... Bu ay sənə düşərli gəlsin, planladığın işlər rahat getsin." },
@@ -1055,36 +1148,42 @@
       return getEntryDate(entry).getTime() === todayStart.getTime();
     }
 
-    function spawnHearts(isRomanticFinal = false) {
+    function spawnHearts(mode = "normal") {
+      const isRomanticFinal = mode === "jan1";
+      const isNov30 = mode === "nov30";
+
       const hearts = isRomanticFinal
         ? ["🤍", "❤️", "💖", "✨", "💕", "🥂"]
-        : ["🤍", "♥", "💖", "✨"];
-      const count = isRomanticFinal ? 18 : 9;
+        : (isNov30 ? ["✨", "🌟", "🤍", "💖", "💫"] : ["🤍", "♥", "💖", "✨"]);
+      const count = isRomanticFinal ? 18 : (isNov30 ? 15 : 9);
 
       for (let i = 0; i < count; i++) {
         const el = document.createElement("span");
-        el.className = isRomanticFinal ? "floating-heart romantic-big" : "floating-heart";
+        el.className = isRomanticFinal
+          ? "floating-heart romantic-big"
+          : (isNov30 ? "floating-heart nov30-spark" : "floating-heart");
         el.textContent = hearts[i % hearts.length];
         el.style.left = `${10 + Math.random() * 80}%`;
-        el.style.top = `${45 + Math.random() * 42}%`;
-        el.style.setProperty("--dx", `${(Math.random() - 0.5) * (isRomanticFinal ? 220 : 140)}px`);
-        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 50}deg`);
-        el.style.animationDelay = `${i * 0.06}s`;
+        el.style.top = isNov30 ? `${32 + Math.random() * 48}%` : `${45 + Math.random() * 42}%`;
+        el.style.setProperty("--dx", `${(Math.random() - 0.5) * (isRomanticFinal || isNov30 ? 220 : 140)}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * (isNov30 ? 85 : 50)}deg`);
+        el.style.animationDelay = `${i * 0.05}s`;
         heartLayerEl.appendChild(el);
-        setTimeout(() => el.remove(), isRomanticFinal ? 3000 : 2500);
+        setTimeout(() => el.remove(), isRomanticFinal ? 3000 : 2650);
       }
     }
 
-    function startNoteHeartLoop(isRomanticFinal = false) {
+    function startNoteHeartLoop(mode = "normal") {
       stopNoteHeartLoop();
-      spawnHearts(isRomanticFinal);
+      spawnHearts(mode);
+      const intervalMs = mode === "jan1" ? 1400 : (mode === "nov30" ? 1100 : 1200);
       noteHeartLoopTimer = setInterval(() => {
         if (!modalBackdrop.classList.contains("active")) {
           stopNoteHeartLoop();
           return;
         }
-        spawnHearts(isRomanticFinal);
-      }, isRomanticFinal ? 1400 : 1200);
+        spawnHearts(mode);
+      }, intervalMs);
     }
 
     function stopNoteHeartLoop() {
@@ -1104,7 +1203,7 @@
       choiceRevealEl.style.animation = "softUnfold 0.45s cubic-bezier(0.22, 1.2, 0.36, 1)";
       choiceRevealEl.textContent =
         type === "secret" ? activeTwoChoiceEntry.secretText : activeTwoChoiceEntry.eveningText;
-      spawnHearts(false);
+      spawnHearts("normal");
     }
 
     choiceSecretBtn.addEventListener("click", () => applyChoiceSelection("secret"));
@@ -1119,7 +1218,7 @@
       void sealedRevealEl.offsetWidth;
       sealedRevealEl.style.animation = "softUnfold 0.5s cubic-bezier(0.22, 1.2, 0.36, 1)";
       sealedRevealEl.textContent = activeSealedEntry.sealedReveal;
-      spawnHearts(false);
+      spawnHearts("normal");
     });
 
     function openEntry(entry, openedSet) {
@@ -1157,13 +1256,18 @@
         sealedBoxEl.classList.remove("active");
       }
 
+      modalBox.classList.remove("jan1-mode", "nov30-mode");
+      let heartMode = "normal";
+
       if (entry.isSecretJan1) {
         modalBox.classList.add("jan1-mode");
-        startNoteHeartLoop(true);
-      } else {
-        modalBox.classList.remove("jan1-mode");
-        startNoteHeartLoop(false);
+        heartMode = "jan1";
+      } else if (entry.id === "nov-30" || entry.isSpecialNov30) {
+        modalBox.classList.add("nov30-mode");
+        heartMode = "nov30";
       }
+
+      startNoteHeartLoop(heartMode);
 
       if (entry.song) {
         pauseBgMusic();
@@ -1196,7 +1300,7 @@
       activeSealedEntry = null;
       choiceBoxEl.classList.remove("active");
       sealedBoxEl.classList.remove("active");
-      modalBox.classList.remove("jan1-mode");
+      modalBox.classList.remove("jan1-mode", "nov30-mode");
       modalBackdrop.classList.remove("active");
       audioPlayerEl.pause();
       audioPlayerEl.currentTime = 0;
