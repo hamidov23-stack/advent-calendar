@@ -575,6 +575,36 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
+    /* Warm evening glow for 3 December */
+    .modal.dec3-mode {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 214, 172, 0.34), transparent 52%),
+        radial-gradient(circle at 82% 84%, rgba(255, 168, 202, 0.28), transparent 55%),
+        linear-gradient(155deg, #64213e 0%, #8e2e56 54%, #4b1a38 100%);
+      border-color: #ffd5ad;
+      box-shadow:
+        0 28px 80px rgba(34, 8, 20, 0.78),
+        0 0 42px rgba(255, 194, 150, 0.3),
+        inset 0 1px 0 rgba(255, 242, 224, 0.52);
+    }
+
+    .modal.dec3-mode.gift-pop {
+      animation: dec3WarmthReveal 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes dec3WarmthReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        filter: brightness(0.85);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: brightness(1);
+      }
+    }
+
     .modal.jan1-mode {
       background:
         radial-gradient(circle at 50% 20%, rgba(255, 222, 178, 0.3), transparent 55%),
@@ -785,6 +815,57 @@
       transform: scale(1.04) translateY(-2px);
     }
 
+    /* Interactive warm hug button for 3 December */
+    .hug-box {
+      display: none;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .hug-box.active {
+      display: block;
+    }
+
+    .hug-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 218, 178, 0.75);
+      background: linear-gradient(135deg, rgba(255, 175, 195, 0.38), rgba(255, 218, 172, 0.32));
+      color: #fff;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(255, 176, 148, 0.32);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .hug-btn:hover {
+      transform: scale(1.04) translateY(-2px);
+      background: linear-gradient(135deg, rgba(255, 185, 205, 0.48), rgba(255, 226, 186, 0.4));
+    }
+
+    .hug-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 214, 185, 0.16);
+      border: 1px dashed rgba(255, 218, 178, 0.68);
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.93rem, 3.6vw, 1rem);
+      line-height: 1.78;
+      color: #fff9fb;
+      text-align: left;
+      animation: softUnfold 0.48s cubic-bezier(0.22, 1.2, 0.36, 1);
+      white-space: pre-line;
+    }
+
     .audio-box {
       background: rgba(255, 214, 230, 0.14);
       border: 1px solid rgba(255, 214, 230, 0.38);
@@ -909,6 +990,11 @@
         <div class="choice-reveal" id="sealedReveal" style="display: none; margin-top: 14px; text-align: left;"></div>
       </div>
 
+      <div class="hug-box" id="hugBox">
+        <button type="button" class="hug-btn" id="hugBtn">İsti bir qucaq 🤍</button>
+        <div class="hug-note" id="hugNote" style="display: none;"></div>
+      </div>
+
       <div class="audio-box" id="audioBox" style="display: none;">
         <audio id="audioPlayer" controls preload="metadata"></audio>
       </div>
@@ -938,16 +1024,19 @@
         text: "Səndə ən xoşuma gələn şey o rahat, özün kimi olmağındır. Heç nəyi oynamırmış kimi görünürsən, o da adama yaxşı təsir edir.",
         sealedPreview: "Aşağıdakı işığa toxun — bu günə aid gizli sətir özü açılacaq.",
         sealedReveal: "Nə vaxt ürəyin sıxılsa və ya günün ağır keçsə, bil ki sənin rahatlığın və gülüşün hər zaman burda dəyərli görünür. Yaxşı ki varsan 🤍" },
-      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, title: "Noyabrın sonu", song: null,
+      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, title: "Noyabrın sonu", song: DEFAULT_SONG,
         isSpecialNov30: true,
-        text: "Noyabr bağlanır, amma sənlə başlayan bu kiçik hisslər hələ təzədir. Soyuq günlərdə belə səni düşünmək adamın içini isidir.." },
+        text: "Noyabr da belə getdi. Sabahdan dekabr başlayır — ilin ən səs-küylü, bir az da şirin ayı." },
 
       { id: "dec-1", day: 1, month: "Dekabr", year: 2026, title: "Dekabr gəldi ✨", song: DEFAULT_SONG,
         text: "Xoş gəldin dekabr. İşıqlar, soyuq külək, isti çay... Bu ay sənə düşərli gəlsin, planladığın işlər rahat getsin." },
       { id: "dec-2", day: 2, month: "Dekabr", year: 2026, title: "Bir az zarafat 😌", song: null,
         text: "Bu gün özünü yormaq yoxdur. Əgər kimsə əsəblərini korlasa, de ki «vaxtim yoxdur» — ən yaxşı taktika budur." },
-      { id: "dec-3", day: 3, month: "Dekabr", year: 2026, title: "Film seçimi 🎬", song: DEFAULT_SONG,
-        text: "Kiçik kupon: növbəti dəfə baxmağa bir şey tapsaq, seçimi tam sənə verirəm. Zövqünə güvənirəm." },
+      { id: "dec-3", day: 3, month: "Dekabr", year: 2026, title: "Dekabrın üçü 🤍", song: "song4.mp3",
+        isWarmDec3: true,
+        hasHugButton: true,
+        hugMessage: "Çöldə külək nə qədər sərin olsa da, sənin o sakit gülüşün bəsdir ki, adamın içi isinsin. Özündən muğayat ol, bu axşam da bir az sənin kimi gözəl keçsin ✨",
+        text: "Bəzən günün bütün yorğunluğunu bircə mesajın, ya da ağlıma düşən o sakit gülüşün aparır. Dekabr soyuq keçə bilər, amma sən varsansa, adamın içi həmişə isti qalır." },
       { id: "dec-4", day: 4, month: "Dekabr", year: 2026, title: "Dərin nəfəs", song: null,
         text: "Bəzən insan heç nə etmədən də yorulur. Bu gün özünə bir az vaxt ayır, telefonu bir kənara qoy." },
       { id: "dec-5", day: 5, month: "Dekabr", year: 2026, title: "Soyuq hava 🧣", song: DEFAULT_SONG,
@@ -1038,6 +1127,9 @@
     const sealedPreviewEl = document.getElementById("sealedPreview");
     const sealTriggerBtn = document.getElementById("sealTriggerBtn");
     const sealedRevealEl = document.getElementById("sealedReveal");
+    const hugBoxEl = document.getElementById("hugBox");
+    const hugBtn = document.getElementById("hugBtn");
+    const hugNoteEl = document.getElementById("hugNote");
     const audioBoxEl = document.getElementById("audioBox");
     const audioPlayerEl = document.getElementById("audioPlayer");
     const heartLayerEl = document.getElementById("heartLayer");
@@ -1067,6 +1159,7 @@
 
     let activeTwoChoiceEntry = null;
     let activeSealedEntry = null;
+    let activeHugEntry = null;
     let noteHeartLoopTimer = null;
 
     function initDistantLights() {
@@ -1151,11 +1244,14 @@
     function spawnHearts(mode = "normal") {
       const isRomanticFinal = mode === "jan1";
       const isNov30 = mode === "nov30";
+      const isDec3 = mode === "dec3";
 
       const hearts = isRomanticFinal
         ? ["🤍", "❤️", "💖", "✨", "💕", "🥂"]
-        : (isNov30 ? ["✨", "🌟", "🤍", "💖", "💫"] : ["🤍", "♥", "💖", "✨"]);
-      const count = isRomanticFinal ? 18 : (isNov30 ? 15 : 9);
+        : (isNov30
+          ? ["✨", "🌟", "🤍", "💖", "💫"]
+          : (isDec3 ? ["🤍", "✨", "💖", "🕯️"] : ["🤍", "♥", "💖", "✨"]));
+      const count = isRomanticFinal ? 18 : (isNov30 ? 15 : (isDec3 ? 11 : 9));
 
       for (let i = 0; i < count; i++) {
         const el = document.createElement("span");
@@ -1203,6 +1299,7 @@
       choiceRevealEl.style.animation = "softUnfold 0.45s cubic-bezier(0.22, 1.2, 0.36, 1)";
       choiceRevealEl.textContent =
         type === "secret" ? activeTwoChoiceEntry.secretText : activeTwoChoiceEntry.eveningText;
+      choiceRevealEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       spawnHearts("normal");
     }
 
@@ -1218,7 +1315,19 @@
       void sealedRevealEl.offsetWidth;
       sealedRevealEl.style.animation = "softUnfold 0.5s cubic-bezier(0.22, 1.2, 0.36, 1)";
       sealedRevealEl.textContent = activeSealedEntry.sealedReveal;
+      sealedRevealEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       spawnHearts("normal");
+    });
+
+    hugBtn.addEventListener("click", () => {
+      if (!activeHugEntry) return;
+      hugNoteEl.style.display = "block";
+      hugNoteEl.style.animation = "none";
+      void hugNoteEl.offsetWidth;
+      hugNoteEl.style.animation = "softUnfold 0.48s cubic-bezier(0.22, 1.2, 0.36, 1)";
+      hugNoteEl.textContent = activeHugEntry.hugMessage;
+      hugNoteEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      spawnHearts("dec3");
     });
 
     function openEntry(entry, openedSet) {
@@ -1233,8 +1342,10 @@
       if (entry.isTwoChoice) {
         activeTwoChoiceEntry = entry;
         activeSealedEntry = null;
+        activeHugEntry = null;
         choiceBoxEl.classList.add("active");
         sealedBoxEl.classList.remove("active");
+        hugBoxEl.classList.remove("active");
         choiceSecretBtn.classList.remove("selected");
         choiceEveningBtn.classList.remove("selected");
         choiceRevealEl.style.display = "none";
@@ -1242,21 +1353,34 @@
       } else if (entry.isSealedNote) {
         activeSealedEntry = entry;
         activeTwoChoiceEntry = null;
+        activeHugEntry = null;
         choiceBoxEl.classList.remove("active");
         sealedBoxEl.classList.add("active");
+        hugBoxEl.classList.remove("active");
         sealedPreviewEl.style.display = "block";
         sealedPreviewEl.textContent = entry.sealedPreview;
         sealTriggerBtn.style.display = "inline-flex";
         sealedRevealEl.style.display = "none";
         sealedRevealEl.textContent = "";
-      } else {
+      } else if (entry.hasHugButton) {
+        activeHugEntry = entry;
         activeTwoChoiceEntry = null;
         activeSealedEntry = null;
         choiceBoxEl.classList.remove("active");
         sealedBoxEl.classList.remove("active");
+        hugBoxEl.classList.add("active");
+        hugNoteEl.style.display = "none";
+        hugNoteEl.textContent = "";
+      } else {
+        activeTwoChoiceEntry = null;
+        activeSealedEntry = null;
+        activeHugEntry = null;
+        choiceBoxEl.classList.remove("active");
+        sealedBoxEl.classList.remove("active");
+        hugBoxEl.classList.remove("active");
       }
 
-      modalBox.classList.remove("jan1-mode", "nov30-mode");
+      modalBox.classList.remove("jan1-mode", "nov30-mode", "dec3-mode");
       let heartMode = "normal";
 
       if (entry.isSecretJan1) {
@@ -1265,6 +1389,9 @@
       } else if (entry.id === "nov-30" || entry.isSpecialNov30) {
         modalBox.classList.add("nov30-mode");
         heartMode = "nov30";
+      } else if (entry.id === "dec-3" || entry.isWarmDec3) {
+        modalBox.classList.add("dec3-mode");
+        heartMode = "dec3";
       }
 
       startNoteHeartLoop(heartMode);
@@ -1284,6 +1411,7 @@
         startBgMusic();
       }
 
+      modalBox.scrollTop = 0;
       modalBox.classList.remove("gift-pop");
       void modalBox.offsetWidth;
       modalBox.classList.add("gift-pop");
@@ -1298,9 +1426,11 @@
       stopNoteHeartLoop();
       activeTwoChoiceEntry = null;
       activeSealedEntry = null;
+      activeHugEntry = null;
       choiceBoxEl.classList.remove("active");
       sealedBoxEl.classList.remove("active");
-      modalBox.classList.remove("jan1-mode", "nov30-mode");
+      hugBoxEl.classList.remove("active");
+      modalBox.classList.remove("jan1-mode", "nov30-mode", "dec3-mode");
       modalBackdrop.classList.remove("active");
       audioPlayerEl.pause();
       audioPlayerEl.currentTime = 0;
