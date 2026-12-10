@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Hər Gün Sənə Doğru ❄️✨</title>
+  <title>Hər Gün Sənə Doğru · Gündəlik Dəftəri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sky-top: #1c2d4a;
-      --sky-mid: #334e78;
-      --sky-low: #5a6c8e;
-      --card-surface: rgba(252, 250, 252, 0.88);
-      --card-open-surface: linear-gradient(155deg, rgba(255, 240, 246, 0.96), rgba(255, 248, 236, 0.95));
-      --ink-dark: #1d1626;
-      --ink-muted: rgba(29, 22, 38, 0.7);
-      --accent-rose: #c95d7b;
-      --accent-gold: #e8be82;
+      --paper-cream: #fdf4ef;
+      --paper-rose: #fae6e8;
+      --paper-peach: #fbe8dc;
+      --journal-sheet: rgba(255, 250, 247, 0.94);
+      --journal-line: rgba(186, 118, 136, 0.22);
+      --ink-main: #351b26;
+      --ink-soft: rgba(53, 27, 38, 0.68);
+      --rose-deep: #b8486b;
+      --rose-soft: #e68ca8;
+      --gold-warm: #d49b5c;
 
-      /* Romantic pink letter modal palette */
-      --love-bg-1: #5a1e38;
-      --love-bg-2: #872b52;
-      --love-bg-3: #461934;
-      --love-soft: rgba(255, 214, 230, 0.22);
-      --love-border: rgba(255, 206, 226, 0.55);
-      --love-gold: #ffe0b8;
+      /* Romantic pink-peach modal palette */
+      --love-bg-1: #64213e;
+      --love-bg-2: #8f3058;
+      --love-bg-3: #4a1935;
+      --love-border: rgba(255, 212, 228, 0.62);
+      --love-gold: #ffe2be;
     }
 
     * {
@@ -42,23 +42,25 @@
     body {
       min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #f9f6fa;
+      color: var(--ink-main);
       background:
-        radial-gradient(ellipse at 74% 16%, rgba(255, 236, 204, 0.2), transparent 44%),
-        radial-gradient(ellipse at 24% 24%, rgba(185, 214, 245, 0.22), transparent 50%),
-        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-low) 100%);
-      padding: max(20px, env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom));
+        radial-gradient(circle at 14% 12%, rgba(255, 214, 224, 0.68), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(255, 224, 188, 0.62), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(248, 206, 218, 0.55), transparent 52%),
+        linear-gradient(160deg, var(--paper-cream) 0%, var(--paper-peach) 52%, var(--paper-rose) 100%);
+      padding: max(22px, env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom));
       overflow-x: clip;
       position: relative;
     }
 
     @media (min-width: 640px) {
       body {
-        padding: 36px 20px 120px;
+        padding: 38px 22px 110px;
       }
     }
 
-    .winter-scenery {
+    /* Subtle paper grain & scattered gold-pink petals */
+    .paper-backdrop {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -66,107 +68,47 @@
       overflow: hidden;
     }
 
-    .moon-glow {
-      position: absolute;
-      top: 6%;
-      right: 12%;
-      width: clamp(140px, 24vw, 230px);
-      height: clamp(140px, 24vw, 230px);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 246, 224, 0.34) 0%, rgba(215, 232, 255, 0.12) 48%, transparent 74%);
-      filter: blur(8px);
-      animation: moonBreathe 9s ease-in-out infinite alternate;
-    }
-
-    @keyframes moonBreathe {
-      0% { transform: scale(0.96); opacity: 0.82; }
-      100% { transform: scale(1.06); opacity: 1; }
-    }
-
-    .horizon-svg {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 54vh;
-      min-height: 260px;
-    }
-
-    .ridge-far {
-      animation: ridgeDriftSlow 22s ease-in-out infinite alternate;
-      transform-origin: center bottom;
-    }
-
-    .ridge-mid {
-      animation: ridgeDriftMid 16s ease-in-out infinite alternate;
-      transform-origin: center bottom;
-    }
-
-    @keyframes ridgeDriftSlow {
-      0% { transform: translateX(-1.2%); }
-      100% { transform: translateX(1.2%); }
-    }
-
-    @keyframes ridgeDriftMid {
-      0% { transform: translateX(1.4%); }
-      100% { transform: translateX(-1.4%); }
-    }
-
-    .mist-band {
-      position: absolute;
-      left: -20%;
-      width: 140%;
-      height: 110px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(236, 244, 255, 0.1) 25%,
-        rgba(255, 232, 240, 0.13) 50%,
-        rgba(225, 238, 255, 0.1) 75%,
-        transparent 100%
-      );
-      filter: blur(20px);
-      animation: mistFlow 28s linear infinite alternate;
-    }
-
-    .mist-band.m1 {
-      bottom: 24%;
-      animation-duration: 28s;
-    }
-
-    .mist-band.m2 {
-      bottom: 11%;
-      height: 120px;
-      animation-duration: 36s;
-      animation-direction: alternate-reverse;
-    }
-
-    @keyframes mistFlow {
-      0% { transform: translateX(-4%); opacity: 0.6; }
-      50% { opacity: 0.95; }
-      100% { transform: translateX(4%); opacity: 0.65; }
-    }
-
-    .distant-lights {
+    .paper-grain {
       position: absolute;
       inset: 0;
+      opacity: 0.34;
+      background-image:
+        radial-gradient(rgba(168, 96, 118, 0.14) 0.7px, transparent 0.7px),
+        radial-gradient(rgba(212, 155, 92, 0.14) 0.7px, transparent 0.7px);
+      background-size: 22px 22px, 31px 31px;
+      background-position: 0 0, 11px 14px;
     }
 
-    .twinkle-dot {
+    .soft-wash {
       position: absolute;
       border-radius: 50%;
-      background: #fff0cf;
-      box-shadow: 0 0 8px rgba(255, 226, 175, 0.85);
-      animation: dotSoftPulse ease-in-out infinite alternate;
+      filter: blur(42px);
+      animation: washFloat 14s ease-in-out infinite alternate;
     }
 
-    @keyframes dotSoftPulse {
-      0% { opacity: 0.25; transform: scale(0.85); }
-      100% { opacity: 0.9; transform: scale(1.15); }
+    .soft-wash.w1 {
+      width: 280px;
+      height: 280px;
+      top: 6%;
+      left: -60px;
+      background: rgba(246, 184, 202, 0.34);
     }
 
-    .snow-layer {
+    .soft-wash.w2 {
+      width: 320px;
+      height: 320px;
+      bottom: 8%;
+      right: -70px;
+      background: rgba(244, 204, 156, 0.34);
+      animation-duration: 18s;
+    }
+
+    @keyframes washFloat {
+      0% { transform: translate(0, 0) scale(0.96); }
+      100% { transform: translate(18px, -14px) scale(1.05); }
+    }
+
+    .petal-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -174,28 +116,26 @@
       overflow: hidden;
     }
 
-    .snow-flake {
+    .petal-item {
       position: absolute;
       top: -24px;
-      color: #ffffff;
-      line-height: 1;
       user-select: none;
-      animation: snowFallHeavy linear infinite;
+      animation: petalDrift linear infinite;
     }
 
-    @keyframes snowFallHeavy {
+    @keyframes petalDrift {
       0% {
         transform: translateY(-20px) translateX(0) rotate(0deg);
         opacity: 0;
       }
-      10% {
-        opacity: var(--fl-op, 0.85);
+      12% {
+        opacity: var(--pt-op, 0.75);
       }
-      90% {
-        opacity: var(--fl-op, 0.85);
+      88% {
+        opacity: var(--pt-op, 0.75);
       }
       100% {
-        transform: translateY(calc(100dvh + 30px)) translateX(var(--fl-drift, 45px)) rotate(var(--fl-rot, 240deg));
+        transform: translateY(calc(100dvh + 28px)) translateX(var(--pt-dx, 40px)) rotate(var(--pt-rot, 200deg));
         opacity: 0;
       }
     }
@@ -203,7 +143,7 @@
     .container {
       position: relative;
       z-index: 3;
-      max-width: 1020px;
+      max-width: 780px;
       width: 100%;
       margin: 0 auto;
     }
@@ -211,17 +151,11 @@
     header {
       text-align: center;
       margin-bottom: 24px;
-      animation: headerRise 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: headerFade 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (min-width: 640px) {
-      header {
-        margin-bottom: 32px;
-      }
-    }
-
-    @keyframes headerRise {
-      0% { opacity: 0; transform: translateY(-12px); }
+    @keyframes headerFade {
+      0% { opacity: 0; transform: translateY(-10px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
@@ -230,37 +164,34 @@
       align-items: center;
       gap: 6px;
       font-size: clamp(0.68rem, 2.4vw, 0.76rem);
-      letter-spacing: 0.13em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #ffe7bf;
-      background: rgba(20, 32, 54, 0.62);
-      border: 1px solid rgba(255, 224, 175, 0.35);
+      color: var(--rose-deep);
+      background: rgba(255, 250, 247, 0.88);
+      border: 1px solid rgba(212, 155, 92, 0.45);
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 10px;
-      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(166, 86, 112, 0.08);
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.1rem, 8.2vw, 3.8rem);
+      font-size: clamp(2.15rem, 8vw, 3.65rem);
       font-weight: 600;
       font-style: italic;
       line-height: 1.08;
       margin-bottom: 8px;
-      color: #ffffff;
-      text-shadow: 0 5px 22px rgba(8, 14, 28, 0.5);
+      color: var(--ink-main);
     }
 
     .subtitle {
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto 14px;
       font-family: 'Lora', Georgia, serif;
-      font-size: clamp(0.88rem, 3.5vw, 0.98rem);
-      line-height: 1.65;
-      color: rgba(250, 248, 255, 0.92);
-      text-shadow: 0 2px 10px rgba(8, 14, 28, 0.45);
-      padding: 0 4px;
+      font-size: clamp(0.9rem, 3.4vw, 0.99rem);
+      line-height: 1.68;
+      color: var(--ink-soft);
     }
 
     .status-bar {
@@ -269,171 +200,212 @@
       justify-content: center;
       gap: 8px;
       font-size: clamp(0.76rem, 3vw, 0.84rem);
-      color: var(--ink-dark);
     }
 
     .pill {
-      background: rgba(252, 250, 254, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 251, 249, 0.92);
+      border: 1px solid rgba(216, 142, 164, 0.42);
       padding: 7px 14px;
       border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(8, 14, 28, 0.22);
-      backdrop-filter: blur(8px);
+      color: var(--ink-main);
+      box-shadow: 0 4px 12px rgba(150, 74, 98, 0.08);
     }
 
     .pill strong {
-      color: var(--accent-rose);
+      color: var(--rose-deep);
       font-weight: 600;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (min-width: 540px) {
-      .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-    }
-
-    @media (min-width: 780px) {
-      .grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 15px;
-      }
-    }
-
-    .day-card {
+    /* Romantic Notebook / Journal Sheet List */
+    .journal-sheet {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-width: 0;
-      min-height: 118px;
-      padding: 12px 13px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: var(--card-surface);
-      color: var(--ink-dark);
-      text-align: left;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(10, 16, 32, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      transition: transform 0.25s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-      overflow: hidden;
+      background: var(--journal-sheet);
+      border: 1px solid rgba(216, 144, 166, 0.45);
+      border-radius: 24px;
+      padding: 16px 12px 18px;
+      box-shadow:
+        0 18px 44px rgba(132, 62, 86, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     @media (min-width: 640px) {
-      .day-card {
-        min-height: 132px;
-        padding: 14px 15px;
-        border-radius: 18px;
+      .journal-sheet {
+        border-radius: 28px;
+        padding: 24px 24px 26px 34px;
+      }
+
+      .journal-sheet::before {
+        content: "";
+        position: absolute;
+        top: 18px;
+        bottom: 18px;
+        left: 20px;
+        width: 1.5px;
+        background: linear-gradient(180deg, transparent, rgba(214, 114, 144, 0.36) 15%, rgba(214, 114, 144, 0.36) 85%, transparent);
+        pointer-events: none;
       }
     }
 
-    .day-card:hover:not(.locked) {
-      transform: translateY(-5px) scale(1.02);
-      border-color: #fff;
-      box-shadow: 0 16px 32px rgba(201, 93, 123, 0.3), inset 0 1px 0 #fff;
+    .journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .day-card:active:not(.locked) {
-      transform: scale(0.98);
+    .entry-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(214, 146, 166, 0.28);
+      border-bottom: 1px solid var(--journal-line);
+      background: linear-gradient(90deg, rgba(255, 253, 251, 0.92), rgba(254, 242, 245, 0.72));
+      color: var(--ink-main);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .day-card.opened {
-      background: var(--card-open-surface);
-      border-color: rgba(235, 178, 198, 0.95);
+    @media (min-width: 640px) {
+      .entry-row {
+        grid-template-columns: 98px minmax(0, 1fr) auto;
+        gap: 14px;
+        padding: 11px 16px;
+      }
     }
 
-    .day-card.today:not(.locked) {
-      border-color: var(--accent-rose);
-      animation: todayCardPulse 2.8s ease-in-out infinite;
+    .entry-row:hover:not(.locked) {
+      transform: translateX(3px);
+      border-color: rgba(208, 112, 142, 0.58);
+      background: linear-gradient(90deg, #fffdfb, #fff0f4);
+      box-shadow: 0 8px 20px rgba(168, 82, 110, 0.11);
     }
 
-    @keyframes todayCardPulse {
-      0%, 100% { box-shadow: 0 10px 24px rgba(201, 93, 123, 0.28), 0 0 0 2px rgba(201, 93, 123, 0.35); }
-      50% { box-shadow: 0 14px 32px rgba(201, 93, 123, 0.42), 0 0 0 4px rgba(232, 190, 130, 0.45); }
+    .entry-row.opened {
+      background: linear-gradient(90deg, rgba(255, 247, 250, 0.96), rgba(255, 236, 242, 0.85));
     }
 
-    .day-card.locked {
-      background: rgba(242, 247, 255, 0.62);
-      border-color: rgba(255, 255, 255, 0.55);
-      opacity: 0.72;
+    .entry-row.today:not(.locked) {
+      border-color: var(--rose-deep);
+      background: linear-gradient(90deg, #fff8fa, #ffeef3);
+      box-shadow: 0 8px 24px rgba(184, 72, 107, 0.16);
+    }
+
+    .entry-row.locked {
+      opacity: 0.62;
+      background: rgba(250, 242, 240, 0.65);
+      border-style: dashed;
       cursor: not-allowed;
     }
 
-    .day-card.secret-reveal {
-      background: linear-gradient(145deg, #fff2f6, #fff7ea);
-      border-color: var(--accent-gold);
-      box-shadow: 0 14px 34px rgba(201, 93, 123, 0.38);
+    .entry-row.secret-reveal {
+      border-color: var(--gold-warm);
+      background: linear-gradient(90deg, #fffaf0, #fff0f5);
     }
 
-    .card-top {
+    .entry-date-badge {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      font-size: clamp(0.66rem, 2.2vw, 0.72rem);
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      font-weight: 600;
+      align-items: baseline;
+      gap: 5px;
+      white-space: nowrap;
     }
 
-    .day-card.today:not(.locked) .card-top span:first-child {
-      color: var(--accent-rose);
-    }
-
-    .gift-icon {
-      font-size: clamp(1rem, 3.8vw, 1.2rem);
-      line-height: 1;
-      flex-shrink: 0;
-      transition: transform 0.25s ease;
-    }
-
-    .day-card:hover:not(.locked) .gift-icon {
-      transform: scale(1.16) rotate(8deg);
-    }
-
-    .day-num {
+    .entry-day-num {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.65rem, 6vw, 2.05rem);
+      font-size: clamp(1.35rem, 4.5vw, 1.65rem);
       font-weight: 700;
-      line-height: 1.05;
-      margin: 4px 0 2px;
-      color: var(--ink-dark);
+      font-style: italic;
+      line-height: 1;
+      color: var(--rose-deep);
     }
 
-    .day-month {
+    .entry-month-short {
       font-family: 'Lora', Georgia, serif;
       font-style: italic;
-      font-size: clamp(0.74rem, 2.6vw, 0.82rem);
-      color: #8f3f59;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
     }
 
-    .card-footer {
-      font-size: clamp(0.68rem, 2.4vw, 0.74rem);
-      color: var(--ink-muted);
-      margin-top: 6px;
+    .entry-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .entry-title-line {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(0.9rem, 3.2vw, 0.98rem);
+      font-weight: 500;
+      color: var(--ink-main);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .day-card.opened .card-footer {
-      color: var(--accent-rose);
-      font-weight: 500;
+    .entry-sub-line {
+      font-size: 0.73rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Dedicated Romantic Pink Letter Modal ("Aşko" style) */
+    .entry-row.opened .entry-sub-line {
+      color: var(--rose-deep);
+    }
+
+    .entry-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+    }
+
+    .today-tag {
+      background: var(--rose-deep);
+      color: #fff;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .seal-heart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(230, 140, 168, 0.18);
+      border: 1px solid rgba(184, 72, 107, 0.35);
+      font-size: 0.85rem;
+    }
+
+    .entry-row.opened .seal-heart {
+      background: rgba(184, 72, 107, 0.16);
+    }
+
+    .entry-row.locked .seal-heart {
+      background: rgba(120, 100, 108, 0.12);
+      border-color: rgba(120, 100, 108, 0.25);
+    }
+
+    /* Dedicated Romantic Pink Letter Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 9, 18, 0.72);
-      backdrop-filter: blur(9px);
+      background: rgba(34, 11, 23, 0.68);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -493,39 +465,12 @@
       100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
     }
 
-    /* Unique entrance animation for 30 November */
     .modal.nov30-mode {
       background:
         radial-gradient(circle at 50% 10%, rgba(255, 226, 178, 0.32), transparent 52%),
         radial-gradient(circle at 18% 85%, rgba(255, 175, 206, 0.28), transparent 55%),
         linear-gradient(155deg, #692241 0%, #98325d 54%, #4f1d3b 100%);
       border-color: #ffd8a8;
-      box-shadow:
-        0 28px 82px rgba(35, 8, 20, 0.78),
-        0 0 46px rgba(255, 204, 152, 0.36),
-        inset 0 1px 0 rgba(255, 245, 228, 0.55);
-    }
-
-    .modal.nov30-mode.gift-pop {
-      animation: nov30CurtainReveal 0.82s cubic-bezier(0.19, 1, 0.22, 1);
-    }
-
-    @keyframes nov30CurtainReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(34px) scale(0.91) rotateX(10deg);
-        filter: blur(6px);
-      }
-      55% {
-        opacity: 1;
-        transform: translateY(-5px) scale(1.015) rotateX(0deg);
-        filter: blur(0px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1) rotateX(0deg);
-        filter: blur(0px);
-      }
     }
 
     .nov30-halo {
@@ -562,50 +507,14 @@
       100% { transform: rotate(360deg) scale(0.95); }
     }
 
-    .modal.nov30-mode .modal-title {
-      animation: nov30TextSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-    }
-
-    .modal.nov30-mode .modal-text {
-      animation: nov30TextSlide 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-    }
-
-    @keyframes nov30TextSlide {
-      0% { opacity: 0; transform: translateY(12px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Warm evening glow for 3 December */
     .modal.dec3-mode {
       background:
         radial-gradient(circle at 22% 18%, rgba(255, 214, 172, 0.34), transparent 52%),
         radial-gradient(circle at 82% 84%, rgba(255, 168, 202, 0.28), transparent 55%),
         linear-gradient(155deg, #64213e 0%, #8e2e56 54%, #4b1a38 100%);
       border-color: #ffd5ad;
-      box-shadow:
-        0 28px 80px rgba(34, 8, 20, 0.78),
-        0 0 42px rgba(255, 194, 150, 0.3),
-        inset 0 1px 0 rgba(255, 242, 224, 0.52);
     }
 
-    .modal.dec3-mode.gift-pop {
-      animation: dec3WarmthReveal 0.76s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes dec3WarmthReveal {
-      0% {
-        opacity: 0;
-        transform: translateY(20px) scale(0.95);
-        filter: brightness(0.85);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: brightness(1);
-      }
-    }
-
-    /* Sweet bear theme for 11 December */
     .modal.dec11-mode {
       background:
         radial-gradient(circle at 50% 18%, rgba(255, 212, 228, 0.36), transparent 54%),
@@ -619,7 +528,6 @@
         radial-gradient(circle at 50% 20%, rgba(255, 222, 178, 0.3), transparent 55%),
         linear-gradient(160deg, #7a1f47 0%, #4d1332 52%, #752543 100%);
       border-color: var(--love-gold);
-      box-shadow: 0 30px 90px rgba(255, 115, 165, 0.48);
     }
 
     .bg-year-2027 {
@@ -895,7 +803,6 @@
       transform: scale(1.04) translateY(-2px);
     }
 
-    /* Interactive warm hug button for 3 December */
     .hug-box {
       display: none;
       margin-bottom: 18px;
@@ -927,7 +834,6 @@
 
     .hug-btn:hover {
       transform: scale(1.04) translateY(-2px);
-      background: linear-gradient(135deg, rgba(255, 185, 205, 0.48), rgba(255, 226, 186, 0.4));
     }
 
     .hug-note {
@@ -1041,44 +947,29 @@
   </style>
 </head>
 <body>
-  <div class="winter-scenery" aria-hidden="true">
-    <div class="moon-glow"></div>
-
-    <svg class="horizon-svg" viewBox="0 0 1440 520" preserveAspectRatio="none">
-      <path class="ridge-far" fill="#466594" fill-opacity="0.72"
-        d="M0,255 L165,160 L320,220 L500,118 L690,206 L870,132 L1065,212 L1255,142 L1440,205 L1440,520 L0,520 Z" />
-
-      <path class="ridge-mid" fill="#6f87b0" fill-opacity="0.84"
-        d="M0,305 L210,232 L395,290 L615,202 L825,280 L1045,208 L1275,272 L1440,228 L1440,520 L0,520 Z" />
-
-      <path fill="#c8d5e8" fill-opacity="0.82"
-        d="M0,362 Q360,308 720,350 T1440,332 L1440,520 L0,520 Z" />
-
-      <path fill="#2d3c59" fill-opacity="0.72"
-        d="M0,410 L60,370 L120,410 L170,360 L225,410 L285,375 L340,415 L1120,415 L1185,365 L1245,412 L1310,368 L1375,410 L1440,382 L1440,520 L0,520 Z" />
-    </svg>
-
-    <div class="mist-band m1"></div>
-    <div class="mist-band m2"></div>
-
-    <div class="distant-lights" id="distantLights"></div>
+  <div class="paper-backdrop" aria-hidden="true">
+    <div class="paper-grain"></div>
+    <div class="soft-wash w1"></div>
+    <div class="soft-wash w2"></div>
   </div>
 
-  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
   <div class="heart-burst-layer" id="heartLayer"></div>
 
   <div class="container">
     <header>
-      <div class="eyebrow">❄️ 24 NOYABR — 31 DEKABR ✨</div>
+      <div class="eyebrow">✦ 24 NOYABR — 31 DEKABR · GÜNDƏLİK DƏFTƏRİ ✦</div>
       <h1>Hər Gün Sənə Doğru</h1>
-      <p class="subtitle">Qış gününün qarlı sakitliyində hər gün açılan kiçik bir xatirə, isti bir sətir və səni düşünən bir neçə söz.</p>
+      <p class="subtitle">İsti kağız səhifələrində hər günə düşən kiçik bir xatirə, səmimi bir sətir və səni düşünən qeydlər.</p>
       <div class="status-bar">
         <div class="pill">Açılan: <strong id="openedCount">0</strong> / <strong id="totalCount">38</strong></div>
         <div class="pill" id="todayInfo">Bu gün: —</div>
       </div>
     </header>
 
-    <main class="grid" id="calendarGrid"></main>
+    <main class="journal-sheet">
+      <div class="journal-list" id="calendarGrid"></div>
+    </main>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
@@ -1093,43 +984,34 @@
       <div class="bear-stage" id="bearStage">
         <button type="button" class="bear-btn" id="bearBtn" aria-label="Ayıcığın ürəyinə bas">
           <svg class="bear-svg" viewBox="0 0 220 220" role="img" aria-label="Sinəsində qırmızı ürək olan şirin ayıcıq">
-            <!-- Ears -->
             <circle cx="58" cy="54" r="26" fill="#d99b78" />
             <circle cx="58" cy="54" r="15" fill="#f3c5ab" />
             <circle cx="162" cy="54" r="26" fill="#d99b78" />
             <circle cx="162" cy="54" r="15" fill="#f3c5ab" />
 
-            <!-- Body -->
             <ellipse cx="110" cy="156" rx="48" ry="44" fill="#d99b78" />
             <ellipse cx="110" cy="160" rx="28" ry="26" fill="#f5d0b8" />
 
-            <!-- Arms holding heart -->
             <ellipse cx="66" cy="144" rx="16" ry="25" transform="rotate(24 66 144)" fill="#d99b78" />
             <ellipse cx="154" cy="144" rx="16" ry="25" transform="rotate(-24 154 144)" fill="#d99b78" />
 
-            <!-- Legs -->
             <ellipse cx="82" cy="194" rx="20" ry="13" fill="#c88864" />
             <ellipse cx="138" cy="194" rx="20" ry="13" fill="#c88864" />
 
-            <!-- Head -->
             <circle cx="110" cy="96" r="52" fill="#e0a482" />
 
-            <!-- Rosy cheeks -->
             <ellipse cx="76" cy="108" rx="10" ry="6.5" fill="#ff8aa8" opacity="0.7" />
             <ellipse cx="144" cy="108" rx="10" ry="6.5" fill="#ff8aa8" opacity="0.7" />
 
-            <!-- Eyes -->
             <circle cx="90" cy="91" r="6.5" fill="#2b1720" />
             <circle cx="88" cy="88.5" r="2.3" fill="#ffffff" />
             <circle cx="130" cy="91" r="6.5" fill="#2b1720" />
             <circle cx="128" cy="88.5" r="2.3" fill="#ffffff" />
 
-            <!-- Muzzle & nose -->
             <ellipse cx="110" cy="105" rx="17" ry="13" fill="#f7d6c0" />
             <ellipse cx="110" cy="100" rx="6.5" ry="4.5" fill="#4a2534" />
             <path d="M102 108 Q110 115 118 108" stroke="#4a2534" stroke-width="2.5" fill="none" stroke-linecap="round" />
 
-            <!-- Little red heart in the middle -->
             <g class="bear-heart-group" id="bearHeartGroup">
               <path d="M110 171 C110 171 91 159 91 146 C91 139 97 134 103 134 C107 134 109.5 136.5 110 139 C110.5 136.5 113 134 117 134 C123 134 129 139 129 146 C129 159 110 171 110 171 Z"
                 fill="#ff2e63" stroke="#ffd6e3" stroke-width="2" />
@@ -1166,7 +1048,6 @@
 
   <script>
     const DEFAULT_SONG = "song.mp3";
-    const BG_SONG = "song3.mp3";
 
     const ENTRIES = [
       { id: "nov-24", day: 24, month: "Noyabr", year: 2026, title: "İlk qutu açıldı 🤍", song: DEFAULT_SONG,
@@ -1214,7 +1095,7 @@
         text: "Bu da ikinci kupon: hansı şirniyyatı sevirsənsə, vaxtını sən seçirsən, qalanı məndən." },
       { id: "dec-10", day: 10, month: "Dekabr", year: 2026, title: "İlk ongünlük", song: null,
         text: "Dekabrın ilk 10 günü bitdi. Göz açıb yumunca ayın yarısına çatacağıq." },
-      { id: "dec-11", day: 11, month: "Dekabr", year: 2026, title: "Kiçik bir qonaq 🧸", song: null,
+      { id: "dec-11", day: 11, month: "Dekabr", year: 2026, title: "Kiçik bir qonaq 🧸", song: DEFAULT_SONG,
         isBearDec11: true,
         text: "" },
       { id: "dec-12", day: 12, month: "Dekabr", year: 2026, title: "Sadəcə belə 🤍", song: null,
@@ -1271,8 +1152,7 @@
     };
 
     const STORAGE_KEY = "advent_38_opened_v4";
-    const distantLightsEl = document.getElementById("distantLights");
-    const snowLayerEl = document.getElementById("snowLayer");
+    const petalLayerEl = document.getElementById("petalLayer");
     const gridEl = document.getElementById("calendarGrid");
     const openedCountEl = document.getElementById("openedCount");
     const totalCountEl = document.getElementById("totalCount");
@@ -1301,74 +1181,25 @@
     const audioPlayerEl = document.getElementById("audioPlayer");
     const heartLayerEl = document.getElementById("heartLayer");
 
-    const bgPlayer = new Audio(BG_SONG);
-    bgPlayer.loop = true;
-    bgPlayer.preload = "auto";
-    bgPlayer.volume = 0.45;
-
-    function startBgMusic() {
-      if (!modalBackdrop.classList.contains("active") || !audioPlayerEl.getAttribute("src")) {
-        bgPlayer.play().catch(() => {});
-      }
-    }
-
-    function pauseBgMusic() {
-      bgPlayer.pause();
-    }
-
-    function unlockBgOnFirstGesture() {
-      startBgMusic();
-      window.removeEventListener("pointerdown", unlockBgOnFirstGesture);
-      window.removeEventListener("keydown", unlockBgOnFirstGesture);
-    }
-    window.addEventListener("pointerdown", unlockBgOnFirstGesture, { passive: true });
-    window.addEventListener("keydown", unlockBgOnFirstGesture, { passive: true });
-
     let activeTwoChoiceEntry = null;
     let activeSealedEntry = null;
     let activeHugEntry = null;
     let noteHeartLoopTimer = null;
 
-    function initDistantLights() {
-      const spots = [
-        [14, 68, 2.5], [19, 73, 2], [26, 66, 2.2], [38, 72, 2],
-        [58, 70, 2.4], [64, 75, 2], [74, 67, 2.6], [82, 73, 2],
-        [89, 69, 2.2], [47, 77, 1.8]
-      ];
-      spots.forEach(([x, y, size], idx) => {
-        const dot = document.createElement("span");
-        dot.className = "twinkle-dot";
-        dot.style.left = `${x}%`;
-        dot.style.top = `${y}%`;
-        dot.style.width = `${size}px`;
-        dot.style.height = `${size}px`;
-        dot.style.animationDuration = `${3.5 + (idx % 4) * 1.2}s`;
-        dot.style.animationDelay = `${idx * 0.5}s`;
-        distantLightsEl.appendChild(dot);
-      });
-    }
-
-    function initHeavySnowfall() {
-      const glyphs = ["❄", "❅", "✼", "•"];
-      for (let i = 0; i < 65; i++) {
-        const flake = document.createElement("span");
-        flake.className = "snow-flake";
-        const isLarge = i % 5 === 0;
-        const size = isLarge ? (15 + Math.random() * 8) : (9 + Math.random() * 7);
-        const glyph = i % 3 === 0 ? "•" : glyphs[i % glyphs.length];
-
-        flake.textContent = glyph;
-        flake.style.fontSize = `${size}px`;
-        flake.style.left = `${Math.random() * 100}%`;
-        flake.style.animationDuration = `${6.5 + Math.random() * 7.5}s`;
-        flake.style.animationDelay = `${-Math.random() * 14}s`;
-        flake.style.setProperty("--fl-drift", `${(Math.random() - 0.5) * 110}px`);
-        flake.style.setProperty("--fl-rot", `${(Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 220)}deg`);
-        flake.style.setProperty("--fl-op", `${isLarge ? (0.78 + Math.random() * 0.2) : (0.55 + Math.random() * 0.35)}`);
-        flake.style.textShadow = isLarge
-          ? "0 0 10px rgba(255, 255, 255, 0.85)"
-          : "0 0 5px rgba(235, 245, 255, 0.7)";
-        snowLayerEl.appendChild(flake);
+    function initSoftPetals() {
+      const symbols = ["🌸", "✨", "✿", "·"];
+      for (let i = 0; i < 26; i++) {
+        const item = document.createElement("span");
+        item.className = "petal-item";
+        item.textContent = symbols[i % symbols.length];
+        item.style.fontSize = `${10 + Math.random() * 7}px`;
+        item.style.left = `${Math.random() * 100}%`;
+        item.style.animationDuration = `${9 + Math.random() * 9}s`;
+        item.style.animationDelay = `${-Math.random() * 16}s`;
+        item.style.setProperty("--pt-dx", `${(Math.random() - 0.5) * 85}px`);
+        item.style.setProperty("--pt-rot", `${(Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 180)}deg`);
+        item.style.setProperty("--pt-op", `${0.45 + Math.random() * 0.35}`);
+        petalLayerEl.appendChild(item);
       }
     }
 
@@ -1622,7 +1453,6 @@
       }
 
       if (entry.song) {
-        pauseBgMusic();
         audioBoxEl.style.display = "block";
         if (audioPlayerEl.getAttribute("src") !== entry.song) {
           audioPlayerEl.src = entry.song;
@@ -1633,7 +1463,6 @@
         audioPlayerEl.pause();
         audioPlayerEl.removeAttribute("src");
         audioBoxEl.style.display = "none";
-        startBgMusic();
       }
 
       modalBox.scrollTop = 0;
@@ -1662,7 +1491,6 @@
       audioPlayerEl.pause();
       audioPlayerEl.currentTime = 0;
       audioPlayerEl.removeAttribute("src");
-      startBgMusic();
     }
 
     function renderGrid() {
@@ -1693,28 +1521,31 @@
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "day-card";
+        btn.className = "entry-row";
         if (!unlocked) btn.classList.add("locked");
         if (opened) btn.classList.add("opened");
         if (today) btn.classList.add("today");
         if (entry.isSecretJan1) btn.classList.add("secret-reveal");
 
-        const icon = !unlocked ? "🔒" : (entry.isSecretJan1 ? "🥂" : (opened ? "💌" : "🎁"));
-        const badgeText = entry.isSecretJan1 ? "SÜRPRİZ" : (today ? "BU GÜN" : entry.month.slice(0, 3).toUpperCase());
-        const statusText = !unlocked
-          ? `${entry.day} ${entry.month}`
-          : (entry.isSecretJan1 ? (opened ? "Açıldı 🤍" : "Gizli qutu") : (opened ? "Oxundu 🤍" : (today ? "Bu günün məktubu" : "Açılmayıb")));
+        const monthLabel = entry.isSecretJan1 ? `${entry.month} 2027` : entry.month;
+        const subText = !unlocked
+          ? "Hələ vaxtı gəlməyib"
+          : (entry.isSecretJan1 ? (opened ? "Açıldı 🤍" : "Gizli səhifə") : (opened ? "Oxundu" : (today ? "Bu günün səhifəsi" : "Açılmayıb")));
+        const sealSymbol = !unlocked ? "🔒" : (entry.isSecretJan1 ? "🥂" : (opened ? "♥" : "♡"));
 
         btn.innerHTML = `
-          <div class="card-top">
-            <span>${badgeText}</span>
-            <span class="gift-icon">${icon}</span>
+          <div class="entry-date-badge">
+            <span class="entry-day-num">${entry.day}</span>
+            <span class="entry-month-short">${monthLabel}</span>
           </div>
-          <div>
-            <div class="day-num">${entry.day}</div>
-            <div class="day-month">${entry.month} ${entry.isSecretJan1 ? "2027" : ""}</div>
+          <div class="entry-meta">
+            <div class="entry-title-line">${entry.title}</div>
+            <div class="entry-sub-line">${subText}</div>
           </div>
-          <div class="card-footer">${statusText}</div>
+          <div class="entry-seal">
+            ${today && unlocked ? '<span class="today-tag">BU GÜN</span>' : ''}
+            <span class="seal-heart">${sealSymbol}</span>
+          </div>
         `;
 
         if (unlocked) {
@@ -1737,10 +1568,8 @@
       }
     });
 
-    initDistantLights();
-    initHeavySnowfall();
+    initSoftPetals();
     renderGrid();
-    startBgMusic();
 
     setInterval(() => {
       renderGrid();
