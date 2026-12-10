@@ -1306,7 +1306,7 @@
     bgPlayer.preload = "auto";
     bgPlayer.volume = 0.45;
 
-    function //startBgMusic() {
+    function startBgMusic() {
       if (!modalBackdrop.classList.contains("active") || !audioPlayerEl.getAttribute("src")) {
         bgPlayer.play().catch(() => {});
       }
