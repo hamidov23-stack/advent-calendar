@@ -807,14 +807,14 @@
       white-space: pre-line;
     }
 
-    /* Animated Custom Audio Player */
+    /* Animated Custom Audio Player (no text, no time readout) */
     .audio-box {
       position: relative;
       background:
         linear-gradient(135deg, rgba(255, 158, 194, 0.16), rgba(255, 220, 179, 0.12));
       border: 1px solid rgba(255, 214, 228, 0.44);
-      border-radius: 20px;
-      padding: 12px 14px;
+      border-radius: 22px;
+      padding: 12px 16px;
       box-shadow: 0 10px 26px rgba(22, 4, 12, 0.36);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -827,7 +827,7 @@
     .player-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .play-toggle-btn {
@@ -860,82 +860,46 @@
       50% { box-shadow: 0 0 0 8px rgba(255, 210, 168, 0); }
     }
 
-    .player-main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .player-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .track-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
     .eq-bars {
       display: inline-flex;
-      align-items: flex-end;
-      gap: 2.5px;
-      height: 15px;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
       flex-shrink: 0;
     }
 
     .eq-bar {
-      width: 3px;
-      height: 5px;
+      width: 3.5px;
+      height: 6px;
       border-radius: 999px;
       background: linear-gradient(180deg, var(--peach-gold), var(--rose-glow));
       transition: height 0.2s ease;
     }
 
-    .eq-bar:nth-child(2) { height: 9px; }
-    .eq-bar:nth-child(3) { height: 6px; }
-    .eq-bar:nth-child(4) { height: 11px; }
+    .eq-bar:nth-child(2) { height: 12px; }
+    .eq-bar:nth-child(3) { height: 8px; }
+    .eq-bar:nth-child(4) { height: 15px; }
+    .eq-bar:nth-child(5) { height: 9px; }
 
     .audio-box.playing .eq-bar {
       animation: eqDance 0.85s ease-in-out infinite;
     }
 
-    .audio-box.playing .eq-bar:nth-child(2) { animation-delay: 0.16s; }
-    .audio-box.playing .eq-bar:nth-child(3) { animation-delay: 0.32s; }
-    .audio-box.playing .eq-bar:nth-child(4) { animation-delay: 0.48s; }
+    .audio-box.playing .eq-bar:nth-child(2) { animation-delay: 0.12s; }
+    .audio-box.playing .eq-bar:nth-child(3) { animation-delay: 0.24s; }
+    .audio-box.playing .eq-bar:nth-child(4) { animation-delay: 0.36s; }
+    .audio-box.playing .eq-bar:nth-child(5) { animation-delay: 0.48s; }
 
     @keyframes eqDance {
-      0%, 100% { height: 4px; }
-      50% { height: 15px; }
-    }
-
-    .track-label {
-      font-family: 'Lora', Georgia, serif;
-      font-style: italic;
-      font-size: 0.86rem;
-      color: var(--peach-gold);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .time-readout {
-      font-size: 0.74rem;
-      color: var(--ink-soft);
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
+      0%, 100% { height: 5px; }
+      50% { height: 19px; }
     }
 
     .seek-track {
       position: relative;
-      width: 100%;
-      height: 6px;
+      flex: 1;
+      min-width: 0;
+      height: 7px;
       border-radius: 999px;
       background: rgba(255, 224, 236, 0.2);
       cursor: pointer;
@@ -954,11 +918,11 @@
     .seek-fill::after {
       content: "";
       position: absolute;
-      right: -5px;
+      right: -6px;
       top: 50%;
       transform: translateY(-50%);
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: #fff;
       border: 2px solid var(--peach-gold);
@@ -1162,22 +1126,15 @@
             <audio id="audioPlayer" preload="metadata"></audio>
             <div class="player-row">
               <button type="button" class="play-toggle-btn" id="playToggleBtn" aria-label="Oxut / Dayandır">▶</button>
-              <div class="player-main">
-                <div class="player-top">
-                  <div class="track-meta">
-                    <div class="eq-bars" aria-hidden="true">
-                      <span class="eq-bar"></span>
-                      <span class="eq-bar"></span>
-                      <span class="eq-bar"></span>
-                      <span class="eq-bar"></span>
-                    </div>
-                    <span class="track-label" id="trackLabel">Səhifə melodiyası</span>
-                  </div>
-                  <span class="time-readout" id="timeReadout">0:00 / 0:00</span>
-                </div>
-                <div class="seek-track" id="seekTrack" role="slider" aria-label="Mahnı zaman xətti" tabindex="0">
-                  <div class="seek-fill" id="seekFill"></div>
-                </div>
+              <div class="eq-bars" aria-hidden="true">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+              <div class="seek-track" id="seekTrack" role="slider" aria-label="Mahnı zaman xətti" tabindex="0">
+                <div class="seek-fill" id="seekFill"></div>
               </div>
             </div>
           </div>
@@ -1291,7 +1248,7 @@
       text: "Hərkəs yeni ilə, sən illərimə.\n\nBu vaxta qədər özümü saxladığım nə varsa, bax burda açılır: sən mənim üçün sadəcə bir günün, bir ayın ya da bir ilin adamı deyilsən. Yeni il xoş gəlsin, amma ən gözəli sənin olduğun hər gün olsun."
     };
 
-    const STORAGE_KEY = "advent_xmas_notebook_v7";
+    const STORAGE_KEY = "advent_xmas_notebook_v8";
     const sparkleLayerEl = document.getElementById("sparkleLayer");
     const pageStripEl = document.getElementById("pageStrip");
     const bookWrapperEl = document.getElementById("bookWrapper");
@@ -1319,8 +1276,6 @@
     const audioBoxEl = document.getElementById("audioBox");
     const audioPlayerEl = document.getElementById("audioPlayer");
     const playToggleBtn = document.getElementById("playToggleBtn");
-    const trackLabelEl = document.getElementById("trackLabel");
-    const timeReadoutEl = document.getElementById("timeReadout");
     const seekTrackEl = document.getElementById("seekTrack");
     const seekFillEl = document.getElementById("seekFill");
     const heartLayerEl = document.getElementById("heartLayer");
@@ -1331,20 +1286,12 @@
     let noteHeartLoopTimer = null;
     let currentPageIndex = 0;
 
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? "0" : ""}${s}`;
-    }
-
     function syncPlayerUI() {
       const isPlaying = !audioPlayerEl.paused && !audioPlayerEl.ended && Boolean(audioPlayerEl.getAttribute("src"));
       audioBoxEl.classList.toggle("playing", isPlaying);
       playToggleBtn.textContent = isPlaying ? "❚❚" : "▶";
       const dur = audioPlayerEl.duration || 0;
       const cur = audioPlayerEl.currentTime || 0;
-      timeReadoutEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
       const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
       seekFillEl.style.width = `${pct}%`;
     }
@@ -1683,7 +1630,6 @@
 
       if (entry.song) {
         audioBoxEl.style.display = "block";
-        trackLabelEl.textContent = `${entry.day} ${entry.month} · ${entry.song}`;
         if (audioPlayerEl.getAttribute("src") !== entry.song) {
           audioPlayerEl.src = entry.song;
         }
@@ -1733,7 +1679,6 @@
       }
     });
 
-    // Touch swipe support for mobile/tablet page turning
     let touchStartX = 0;
     let touchStartY = 0;
 
