@@ -6,914 +6,383 @@
   <title>2026–2027 Qış Arxivi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&famil25y=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-0: #080b12;
-      --bg-1: #0f1624;
-      --panel: rgba(18, 26, 42, 0.78);
-      --line: rgba(235, 210, 168, 0.24);
-      --gold: #ebd2a8;
-      --frost: #9ec5ff;
-      --ink: #f4f7fc;
-      --muted: rgba(214, 224, 242, 0.72);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
-
     body {
       min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 10%, rgba(158, 197, 255, 0.14), transparent 44%),
-        radial-gradient(circle at 90% 85%, rgba(235, 210, 168, 0.13), transparent 48%),
-        linear-gradient(165deg, var(--bg-0), var(--bg-1));
-      padding: max(14px, env(safe-area-inset-top)) 12px calc(32px + env(safe-area-inset-bottom));
-      overflow-x: clip;
-    }
-
-    /* Opening Curtain / Seal Intro */
-    .intro-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: radial-gradient(circle at 50% 42%, #1a243a, #070a11 78%);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
-    }
-
-    .intro-gate.open {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-curtain-l, .gate-curtain-r {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      background: linear-gradient(180deg, rgba(16, 23, 38, 0.96), rgba(9, 13, 23, 0.98));
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 1;
-    }
-
-    .gate-curtain-l { left: 0; border-right: 1px solid rgba(235, 210, 168, 0.18); }
-    .gate-curtain-r { right: 0; border-left: 1px solid rgba(235, 210, 168, 0.18); }
-    .intro-gate.open .gate-curtain-l { transform: translateX(-100%); }
-    .intro-gate.open .gate-curtain-r { transform: translateX(100%); }
-
-    .seal-card {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 30px 22px;
-      border-radius: 28px;
-      background: rgba(15, 22, 36, 0.78);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(16px);
-      max-width: 390px;
-      width: 100%;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
-      transition: transform 0.55s ease, opacity 0.45s ease;
-    }
-
-    .intro-gate.open .seal-card {
-      transform: scale(0.92) translateY(-14px);
-      opacity: 0;
-    }
-
-    .seal-kicker {
-      font-size: 0.74rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .seal-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(2.1rem, 8vw, 2.5rem);
-      line-height: 1.05;
-      margin-bottom: 12px;
-    }
-
-    .seal-sub {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 22px;
-    }
-
-    .enter-btn {
-      padding: 13px 28px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, rgba(158, 197, 255, 0.22), rgba(235, 210, 168, 0.28));
-      color: #fff;
-      font-size: 0.94rem;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    /* Main Split Workbench Layout */
-    .workspace {
-      max-width: 1040px;
-      width: 100%;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 14px;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.7s ease 0.2s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
-    }
-
-    body.entered .workspace {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (min-width: 860px) {
-      .workspace {
-        grid-template-columns: 248px minmax(0, 1fr);
-        align-items: start;
-        gap: 22px;
-        margin-top: 24px;
-      }
-    }
-
-    .rail {
-      min-width: 0;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 13px 12px;
-      backdrop-filter: blur(16px);
-    }
-
-    .rail-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 4px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 10px;
-      font-size: 0.76rem;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .rail-list {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .rail-list::-webkit-scrollbar { display: none; }
-
-    @media (min-width: 860px) {
-      .rail {
-        position: sticky;
-        top: 24px;
-        max-height: calc(100dvh - 64px);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        padding: 16px 14px;
-      }
-      .rail-list {
-        flex-direction: column;
-        overflow-y: auto;
-        padding-right: 4px;
-      }
-    }
-
-    .day-node {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 13px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--muted);
-      font-size: 0.8rem;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .day-node.active {
-      background: linear-gradient(135deg, rgba(158, 197, 255, 0.16), rgba(235, 210, 168, 0.18));
-      border-color: var(--gold);
-      color: #fff;
-    }
-
-    .day-node:disabled { opacity: 0.34; cursor: not-allowed; }
-
-    .reader-col {
-      min-width: 0;
+      background: linear-gradient(180deg, #cfd3d8 0%, #aeb5be 55%, #4a3525 100%);
+      color: #1e232a;
+      padding: 18px 12px 48px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: center;
     }
 
-    .swipe-zone {
-      min-width: 0;
-      perspective: 1400px;
-      touch-action: pan-y;
+    .house-wrap {
+      width: 100%;
+      max-width: 560px;
+      position: relative;
+      padding-top: 92px;
     }
 
-    .letter-sheet {
+    /* Roof + Garland */
+    .roof {
       position: relative;
       width: 100%;
-      min-height: auto;
-      border-radius: 24px;
-      padding: 24px 18px 24px;
-      background: linear-gradient(160deg, rgba(25, 36, 58, 0.9), rgba(14, 20, 34, 0.95));
-      border: 1px solid var(--line);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      overflow-x: clip;
-      overflow-y: visible;
-    }
-
-    @media (min-width: 640px) {
-      .letter-sheet {
-        min-height: 430px;
-        border-radius: 34px;
-        padding: 42px 46px 38px;
-      }
-    }
-
-    .letter-sheet.enter-next { animation: sheetNext 0.46s cubic-bezier(0.22, 1.12, 0.36, 1); }
-    .letter-sheet.enter-prev { animation: sheetPrev 0.46s cubic-bezier(0.22, 1.12, 0.36, 1); }
-
-    @keyframes sheetNext {
-      0% { opacity: 0.2; transform: translateX(24px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes sheetPrev {
-      0% { opacity: 0.2; transform: translateX(-24px); }
-      100% { opacity: 1; transform: translateX(0); }
-    }
-
-    .letter-sheet.jan1-theme {
-      border-color: var(--gold);
-      background: radial-gradient(circle at 50% 12%, rgba(235, 210, 168, 0.16), transparent 55%), rgba(18, 24, 40, 0.94);
-    }
-
-    .bg-2027 {
-      display: none;
-      position: absolute;
-      inset: 0;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(4.5rem, 20vw, 9.2rem);
-      color: rgba(235, 210, 168, 0.1);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .letter-sheet.jan1-theme .bg-2027 { display: flex; }
-
-    .sheet-top {
-      position: relative;
+      height: 120px;
+      margin-bottom: -14px;
       z-index: 2;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      justify-content: center;
+      align-items: flex-end;
     }
-
-    .date-chip {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      color: var(--gold);
-      font-size: 0.9rem;
-      padding: 5px 12px;
+    .roof::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #b92b27;
+      clip-path: polygon(50% 0%, 2% 100%, 98% 100%);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+    .garland {
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(90deg, #1b4d32, #2b6e47, #1b4d32);
+      color: #fff3d6;
+      padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(235, 210, 168, 0.3);
-      background: rgba(235, 210, 168, 0.08);
-    }
-
-    .idx-chip { font-size: 0.78rem; color: var(--muted); }
-
-    .sheet-title {
-      position: relative;
-      z-index: 2;
+      border: 2px solid #d43832;
       font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.75rem, 7.2vw, 3rem);
-      line-height: 1.12;
-      margin-bottom: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .sheet-body {
-      position: relative;
-      z-index: 2;
-      font-family: 'Lora', serif;
-      font-size: clamp(1rem, 4.1vw, 1.24rem);
-      line-height: 1.78;
-      margin-bottom: 20px;
-      white-space: pre-line;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .bear-stage, .choice-box, .sealed-box, .hug-box {
-      position: relative;
-      z-index: 2;
-      display: none;
+      font-size: 1.25rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
       margin-bottom: 18px;
     }
 
-    .bear-stage.active, .choice-box.active, .sealed-box.active, .hug-box.active {
-      display: block;
-    }
-
-    .bear-stage { text-align: center; }
-
-    .bear-btn { background: transparent; border: none; cursor: pointer; }
-    .bear-btn.hugging { animation: bearHug 0.65s cubic-bezier(0.22, 1.35, 0.36, 1); }
-
-    @keyframes bearHug {
-      0% { transform: scale(1); }
-      30% { transform: scale(1.1) rotate(-4deg); }
-      60% { transform: scale(0.96) rotate(4deg); }
-      100% { transform: scale(1); }
-    }
-
-    .bear-svg { width: clamp(160px, 44vw, 225px); height: auto; }
-
-    .bear-heart-group {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: beat 1.6s ease-in-out infinite;
-    }
-
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      35% { transform: scale(1.18); }
-      65% { transform: scale(0.96); }
-    }
-
-    .bear-hint {
-      margin-top: 6px;
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-size: 0.94rem;
-      color: var(--gold);
-    }
-
-    .choice-buttons {
+    /* Red Shelf Cabinet */
+    .shelf {
+      background: #b92b27;
+      border: 8px solid #961f1c;
+      border-radius: 12px;
+      padding: 14px;
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.38);
     }
 
-    @media (min-width: 480px) {
-      .choice-buttons { grid-template-columns: 1fr 1fr; }
-    }
-
-    .choice-btn {
-      min-height: 46px;
-      padding: 11px 14px;
-      border-radius: 15px;
-      border: 1px solid rgba(158, 197, 255, 0.32);
-      background: rgba(158, 197, 255, 0.08);
-      color: #fff;
-      font-size: 0.9rem;
+    .slot {
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      border: none;
+      padding: 8px 6px;
       cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25), 0 6px 12px rgba(0,0,0,0.28);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .slot:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); }
+    .slot:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .slot.c-red { background: #c93b34; color: #fff; }
+    .slot.c-green { background: #1c6b4b; color: #fff; }
+    .slot.c-cream { background: #f4efe6; color: #242930; }
+    .slot.c-gold { background: #e8cfa0; color: #242930; }
+
+    .ribbon {
+      width: 18px;
+      height: 10px;
+      border-radius: 999px;
+      background: #e11d48;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+    .slot-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .slot-month {
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .slot-icon { font-size: 1.35rem; }
+
+    .snow-base {
+      width: 104%;
+      margin-left: -2%;
+      height: 28px;
+      background: #f7f9fc;
+      border-radius: 999px;
+      margin-top: -8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
     }
 
-    .choice-btn.selected {
-      border-color: var(--gold);
-      background: rgba(235, 210, 168, 0.2);
-    }
-
-    .choice-reveal, .hug-note {
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(235, 210, 168, 0.48);
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-size: 0.98rem;
-      line-height: 1.75;
-      white-space: pre-line;
-      text-align: left;
-      overflow-wrap: anywhere;
-    }
-
-    .sealed-box, .hug-box { text-align: center; }
-
-    .action-pill {
-      display: inline-flex;
+    /* Reader Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 11, 18, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 11px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: rgba(235, 210, 168, 0.16);
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #141c2c;
+      color: #f4f7fc;
+      border: 1px solid rgba(235, 210, 168, 0.35);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: #ebd2a8;
+      font-style: italic;
+      font-family: 'Lora', serif;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
       color: #fff;
+      cursor: pointer;
+    }
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .modal-text {
+      font-family: 'Lora', serif;
+      font-size: 1.08rem;
+      line-height: 1.78;
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+    .extra-box { margin-bottom: 14px; display: none; }
+    .extra-box.active { display: block; }
+    .pill-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid #ebd2a8;
+      background: rgba(235,210,168,0.18);
+      color: #fff;
+      cursor: pointer;
+      margin: 4px 6px 4px 0;
+    }
+    .note-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px dashed rgba(235,210,168,0.5);
       font-family: 'Lora', serif;
       font-style: italic;
-      cursor: pointer;
+      white-space: pre-line;
     }
-
-    /* Animated Custom Audio Player (no text, no time readout) */
-    .audio-box {
-      position: relative;
-      z-index: 2;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(235, 210, 168, 0.32);
-      border-radius: 20px;
-      padding: 11px 14px;
-    }
-
-    .audio-box.playing { border-color: var(--gold); }
-    .player-row { display: flex; align-items: center; gap: 11px; }
-
-    .play-toggle-btn {
-      flex-shrink: 0;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: rgba(235, 210, 168, 0.22);
-      color: #fff;
-      font-size: 0.98rem;
-      cursor: pointer;
-    }
-
-    .eq-bars { display: inline-flex; align-items: center; gap: 3px; height: 20px; flex-shrink: 0; }
-    .eq-bar { width: 3px; height: 6px; border-radius: 999px; background: linear-gradient(180deg, var(--gold), var(--frost)); }
-    .eq-bar:nth-child(2) { height: 12px; }
-    .eq-bar:nth-child(3) { height: 8px; }
-    .eq-bar:nth-child(4) { height: 15px; }
-    .eq-bar:nth-child(5) { height: 9px; }
-
-    .audio-box.playing .eq-bar { animation: eq 0.85s ease-in-out infinite; }
-    .audio-box.playing .eq-bar:nth-child(2) { animation-delay: 0.12s; }
-    .audio-box.playing .eq-bar:nth-child(3) { animation-delay: 0.24s; }
-    .audio-box.playing .eq-bar:nth-child(4) { animation-delay: 0.36s; }
-    .audio-box.playing .eq-bar:nth-child(5) { animation-delay: 0.48s; }
-
-    @keyframes eq {
-      0%, 100% { height: 5px; }
-      50% { height: 19px; }
-    }
-
-    .seek-track {
-      position: relative;
-      flex: 1;
-      min-width: 40px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      cursor: pointer;
-    }
-
-    .seek-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--frost), var(--gold));
-      position: relative;
-    }
-
-    .seek-fill::after {
-      content: "";
-      position: absolute;
-      right: -6px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid var(--gold);
-    }
-
-    .dock { display: flex; gap: 10px; justify-content: space-between; }
-
-    .dock-btn {
-      flex: 1;
-      height: 46px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--gold);
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .dock-btn:disabled { opacity: 0.32; cursor: not-allowed; }
-
-    .heart-burst-layer { pointer-events: none; position: fixed; inset: 0; z-index: 150; overflow: hidden; }
-    .floating-heart { position: absolute; font-size: 1.35rem; opacity: 0; animation: floatUp 2.3s ease-out forwards; }
-    .bear-love-tag {
-      position: fixed; z-index: 160; pointer-events: none;
-      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700;
-      font-size: clamp(1.15rem, 4vw, 1.55rem); color: var(--gold); opacity: 0;
-      animation: bearFly 2.3s ease-out forwards;
-    }
-
-    @keyframes bearFly {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
-      20% { opacity: 1; transform: translate(calc(-50% + var(--bx) * 0.25), calc(-50% + var(--by) * 0.25)) scale(1.1); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(0.95); }
-    }
-
-    @keyframes floatUp {
-      0% { opacity: 0; transform: translate(0, 12px) scale(0.5); }
-      20% { opacity: 0.95; transform: translate(calc(var(--dx) * 0.25), -30px) scale(1.15); }
-      100% { opacity: 0; transform: translate(var(--dx), -200px) scale(0.9); }
-    }
+    audio { width: 100%; margin-top: 6px; }
   </style>
 </head>
 <body>
-  <div class="intro-gate" id="introGate">
-    <div class="gate-curtain-l"></div>
-    <div class="gate-curtain-r"></div>
-    <div class="seal-card">
-      <div class="seal-kicker">2026 – 2027</div>
-      <h1 class="seal-title">Qış Arxivi</h1>
-      <p class="seal-sub">Möhürü aç və qaldığın səhifədən davam et.</p>
-      <button type="button" class="enter-btn" id="enterBtn">Arxivi Aç ✦</button>
+  <div class="house-wrap">
+    <div class="roof">
+      <div class="garland">2026 – 2027 Qış Təqvimi</div>
     </div>
+    <div class="shelf" id="shelf"></div>
+    <div class="snow-base"></div>
   </div>
 
-  <div class="heart-burst-layer" id="heartLayer"></div>
-
-  <div class="workspace">
-    <aside class="rail">
-      <div class="rail-head">
-        <span>Günlər</span>
-        <span id="railCount"></span>
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span id="mDate"></span>
+        <button type="button" class="close-btn" id="closeModal">✕</button>
       </div>
-      <div class="rail-list" id="railList"></div>
-    </aside>
+      <h2 class="modal-title" id="mTitle"></h2>
+      <p class="modal-text" id="mText"></p>
 
-    <main class="reader-col">
-      <div class="swipe-zone" id="swipeZone">
-        <article class="letter-sheet" id="letterSheet">
-          <div class="bg-2027" aria-hidden="true">2027</div>
-
-          <div class="sheet-top">
-            <div class="date-chip" id="pageDate"></div>
-            <div class="idx-chip" id="pageCounter"></div>
-          </div>
-
-          <h2 class="sheet-title" id="pageTitle"></h2>
-          <p class="sheet-body" id="pageText"></p>
-
-          <div class="bear-stage" id="bearStage">
-            <button type="button" class="bear-btn" id="bearBtn" aria-label="Ayıcığın ürəyinə bas">
-              <svg class="bear-svg" viewBox="0 0 220 220" role="img" aria-label="Sinəsində qırmızı ürək olan şirin ayıcıq">
-                <circle cx="58" cy="54" r="26" fill="#d99b78" /><circle cx="58" cy="54" r="15" fill="#f3c5ab" />
-                <circle cx="162" cy="54" r="26" fill="#d99b78" /><circle cx="162" cy="54" r="15" fill="#f3c5ab" />
-                <ellipse cx="110" cy="156" rx="48" ry="44" fill="#d99b78" /><ellipse cx="110" cy="160" rx="28" ry="26" fill="#f5d0b8" />
-                <ellipse cx="66" cy="144" rx="16" ry="25" transform="rotate(24 66 144)" fill="#d99b78" />
-                <ellipse cx="154" cy="144" rx="16" ry="25" transform="rotate(-24 154 144)" fill="#d99b78" />
-                <ellipse cx="82" cy="194" rx="20" ry="13" fill="#c88864" /><ellipse cx="138" cy="194" rx="20" ry="13" fill="#c88864" />
-                <circle cx="110" cy="96" r="52" fill="#e0a482" />
-                <ellipse cx="76" cy="108" rx="10" ry="6.5" fill="#ff8aa8" opacity="0.7" />
-                <ellipse cx="144" cy="108" rx="10" ry="6.5" fill="#ff8aa8" opacity="0.7" />
-                <circle cx="90" cy="91" r="6.5" fill="#2b1720" /><circle cx="88" cy="88.5" r="2.3" fill="#fff" />
-                <circle cx="130" cy="91" r="6.5" fill="#2b1720" /><circle cx="128" cy="88.5" r="2.3" fill="#fff" />
-                <ellipse cx="110" cy="105" rx="17" ry="13" fill="#f7d6c0" />
-                <ellipse cx="110" cy="100" rx="6.5" ry="4.5" fill="#4a2534" />
-                <path d="M102 108 Q110 115 118 108" stroke="#4a2534" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                <g class="bear-heart-group" id="bearHeartGroup">
-                  <path d="M110 171 C110 171 91 159 91 146 C91 139 97 134 103 134 C107 134 109.5 136.5 110 139 C110.5 136.5 113 134 117 134 C123 134 129 139 129 146 C129 159 110 171 110 171 Z"
-                    fill="#ff2e63" stroke="#ffd6e3" stroke-width="2" />
-                </g>
-              </svg>
-            </button>
-            <div class="bear-hint">Ayıcığın ortasındakı qırmızı ürəyə bas 🤍</div>
-          </div>
-
-          <div class="choice-box" id="choiceBox">
-            <div class="choice-buttons">
-              <button type="button" class="choice-btn" id="choiceSecretBtn">💌 Sənə bir sirr</button>
-              <button type="button" class="choice-btn" id="choiceEveningBtn">🌙 Bu axşamlıq bir söz</button>
-            </div>
-            <div class="choice-reveal" id="choiceReveal" style="display: none;"></div>
-          </div>
-
-          <div class="sealed-box" id="sealedBox">
-            <p class="sheet-body" id="sealedPreview" style="margin-bottom: 14px;"></p>
-            <button type="button" class="action-pill" id="sealTriggerBtn">✨ Kiçik bir notu arala</button>
-            <div class="choice-reveal" id="sealedReveal" style="display: none; margin-top: 14px;"></div>
-          </div>
-
-          <div class="hug-box" id="hugBox">
-            <button type="button" class="action-pill" id="hugBtn">İsti bir qucaq 🤍</button>
-            <div class="hug-note" id="hugNote" style="display: none; margin-top: 14px;"></div>
-          </div>
-
-          <div class="audio-box" id="audioBox" style="display: none;">
-            <audio id="audioPlayer" preload="metadata"></audio>
-            <div class="player-row">
-              <button type="button" class="play-toggle-btn" id="playToggleBtn" aria-label="Oxut / Dayandır">▶</button>
-              <div class="eq-bars" aria-hidden="true">
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-              </div>
-              <div class="seek-track" id="seekTrack" role="slider" aria-label="Mahnı zaman xətti" tabindex="0">
-                <div class="seek-fill" id="seekFill"></div>
-              </div>
-            </div>
-          </div>
-        </article>
+      <div class="extra-box" id="mChoice">
+        <button type="button" class="pill-btn" id="btnSecret">💌 Sənə bir sirr</button>
+        <button type="button" class="pill-btn" id="btnEvening">🌙 Bu axşamlıq bir söz</button>
+        <div class="note-box" id="choiceOut" style="display:none;"></div>
       </div>
 
-      <div class="dock">
-        <button type="button" class="dock-btn" id="prevPageBtn">‹ Əvvəlki</button>
-        <button type="button" class="dock-btn" id="nextPageBtn">Növbəti ›</button>
+      <div class="extra-box" id="mHug">
+        <button type="button" class="pill-btn" id="btnHug">İsti bir qucaq 🤍</button>
+        <div class="note-box" id="hugOut" style="display:none;"></div>
       </div>
-    </main>
+
+      <div class="extra-box" id="mBear">
+        <button type="button" class="pill-btn" id="btnBear">🧸 Ayıcığın ürəyinə bas</button>
+        <div class="note-box" id="bearOut" style="display:none;">I love you 🤍</div>
+      </div>
+
+      <audio id="mAudio" controls style="display:none;"></audio>
+    </div>
   </div>
 
   <script>
     const DEFAULT_SONG = "song.mp3";
     const ENTRIES = [
-      { id: "nov-24", day: 24, month: "Noyabr", year: 2026, title: "İlk qutu açıldı 🤍", song: DEFAULT_SONG, text: "Hə, bax başlandı. Heç nəyi böyütmürəm, sadəcə 38 gün hər gün bura kiçik bir şey qoyacam. Ümid edirəm açanda üzündə balaca da olsa bir gülüş olar." },
-      { id: "nov-25", day: 25, month: "Noyabr", year: 2026, title: "Sakit not", song: null, text: "Bu gün mahnı qoymadım. Bəzən səs olmayanda sözlər daha yaxşı eşidilir. Özündən muğayat ol, soyuqda çox qalma." },
-      { id: "nov-26", day: 26, month: "Noyabr", year: 2026, title: "Kofe bəhanəsi ☕", song: DEFAULT_SONG, text: "Hava soyuqlaşanda kofe içməyin həmişə bir bəhanəsi tapılır. Bunu say kiçik kupon kimi: istədiyin vaxt bir kofe borcum olsun." },
-      { id: "nov-27", day: 27, month: "Noyabr", year: 2026, title: "Axşamüstü", song: "song1.mp3", text: "Gün boyu o qədər boş-boş iş olur ki, axşam iki kəlmə normal danışmaq adamı xeyli yüngülləşdirir." },
-      { id: "nov-28", day: 28, month: "Noyabr", year: 2026, title: "İki seçim 🤍", song: "song2.mp3", isTwoChoice: true, text: "Bu gün adi cümlə qoymadım. İkisindən birini seç — hərəsinin altında balaca bir şey gizlənib.", secretText: "Bəzən gün ərzində ağlıma gələn ilk şey sənsən, amma bunu heç vaxt səs-küylə demirəm — elə belə qalması daha xoşuma gəlir.", eveningText: "Soyuq havada səninlə danışmaq adamın içindəki o narahatlığı sakitləşdirir. Yaxşı ki varsan 🤍" },
-      { id: "nov-29", day: 29, month: "Noyabr", year: 2026, title: "Təbii hal ✨", song: null, isSealedNote: true, text: "Səndə ən xoşuma gələn şey o rahat, özün kimi olmağındır. Heç nəyi oynamırmış kimi görünürsən, o da adama yaxşı təsir edir.", sealedPreview: "Aşağıdakı işığa toxun — bu günə aid gizli sətir özü açılacaq.", sealedReveal: "Nə vaxt ürəyin sıxılsa və ya günün ağır keçsə, bil ki sənin rahatlığın və gülüşün hər zaman burda dəyərli görünür. Yaxşı ki varsan 🤍" },
-      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, title: "Noyabrın sonu", song: DEFAULT_SONG, text: "Noyabr da belə getdi. Sabahdan dekabr başlayır — ilin ən səs-küylü, bir az da şirin ayı." },
-      { id: "dec-1", day: 1, month: "Dekabr", year: 2026, title: "Dekabr gəldi ✨", song: DEFAULT_SONG, text: "Xoş gəldin dekabr. İşıqlar, soyuq külək, isti çay... Bu ay sənə düşərli gəlsin, planladığın işlər rahat getsin." },
-      { id: "dec-2", day: 2, month: "Dekabr", year: 2026, title: "Bir az zarafat 😌", song: null, text: "Bu gün özünü yormaq yoxdur. Əgər kimsə əsəblərini korlasa, de ki «vaxtim yoxdur» — ən yaxşı taktika budur." },
-      { id: "dec-3", day: 3, month: "Dekabr", year: 2026, title: "Dekabrın üçü 🤍", song: "song4.mp3", hasHugButton: true, hugMessage: "Çöldə külək nə qədər sərin olsa da, sənin o sakit gülüşün bəsdir ki, adamın içi isinsin. Özündən muğayat ol, bu axşam da bir az sənin kimi gözəl keçsin ✨", text: "Bəzən günün bütün yorğunluğunu bircə mesajın, ya da ağlıma düşən o sakit gülüşün aparır. Dekabr soyuq keçə bilər, amma sən varsansa, adamın içi həmişə isti qalır." },
-      { id: "dec-4", day: 4, month: "Dekabr", year: 2026, title: "Dərin nəfəs", song: null, text: "Bəzən insan heç nə etmədən də yorulur. Bu gün özünə bir az vaxt ayır, telefonu bir kənara qoy." },
-      { id: "dec-5", day: 5, month: "Dekabr", year: 2026, title: "Soyuq hava 🧣", song: DEFAULT_SONG, text: "Qalın geyin, sonra «üşüdüm» deyib şikayət eləmə. Bu xəbərdarlıq idi." },
-      { id: "dec-6", day: 6, month: "Dekabr", year: 2026, title: "Uğur olsun", song: null, text: "Bu gün əlinə aldığın iş yarımçıq qalmasın. Hər şey istədiyin kimi alınsın." },
-      { id: "dec-7", day: 7, month: "Dekabr", year: 2026, title: "Bir kadr 📸", song: DEFAULT_SONG, text: "Bu gün qarşına çıxan ən adi, amma xoşuna gələn bir şeyi çək saxla. Mənə atsan da olar, atmasan da." },
-      { id: "dec-8", day: 8, month: "Dekabr", year: 2026, title: "Gülüş", song: null, text: "Sənin o səmimi gülüşün adamın gününü xeyli yumşaldır. Bunu tez-tez elə, yaraşır." },
-      { id: "dec-9", day: 9, month: "Dekabr", year: 2026, title: "Şirniyyat kuponu 🍰", song: null, text: "Bu da ikinci kupon: hansı şirniyyatı sevirsənsə, vaxtını sən seçirsən, qalanı məndən." },
-      { id: "dec-10", day: 10, month: "Dekabr", year: 2026, title: "İlk ongünlük", song: null, text: "Dekabrın ilk 10 günü bitdi. Göz açıb yumunca ayın yarısına çatacağıq." },
-      { id: "dec-11", day: 11, month: "Dekabr", year: 2026, title: "Kiçik bir qonaq 🧸", song: null, isBearDec11: true, text: "" },
-      { id: "dec-12", day: 12, month: "Dekabr", year: 2026, title: "Sadəcə belə 🤍", song: null, text: "Heç bir xüsusi səbəb yoxdur. Sadəcə yaxşı ki varsan, bu təqvim də onun kiçik bəhanəsidir." },
-      { id: "dec-13", day: 13, month: "Dekabr", year: 2026, title: "13 rəqəmi 🍀", song: null, text: "Kim nə deyir desin, 13 pis rəqəm deyil. Bu gün sənin üçün yaxşı keçsin." },
-      { id: "dec-14", day: 14, month: "Dekabr", year: 2026, title: "Gəzinti kuponu 🚶‍♀️", song: null, text: "Kupon: tələsmədən, ayaqlar yorulana qədər gəzmək və hər mövzudan danışmaq. Vaxtını özün deyərsən." },
-      { id: "dec-15", day: 15, month: "Dekabr", year: 2026, title: "Ayın yarısı", song: null, text: "Dekabrın ortası! Artıq hər yerdə Yeni il havası var, sənin də əhvalın yüngül olsun." },
-      { id: "dec-16", day: 16, month: "Dekabr", year: 2026, title: "Uzaqdan təsir", song: null, text: "Maraqlıdır, bəzi adamlarla danışanda adamın özündə də bir sakitlik yaranır. Sən də eləsən." },
-      { id: "dec-17", day: 17, month: "Dekabr", year: 2026, title: "Yavaşla", song: null, text: "Hər şeyi eyni anda çatdırmağa çalışma. Bu axşam bir az yavaşla." },
-      { id: "dec-18", day: 18, month: "Dekabr", year: 2026, title: "Detallar", song: null, text: "Səndəki o kiçik detallara fikir vermək, səliqə və zövq — həqiqətən fərqli görünür." },
-      { id: "dec-19", day: 19, month: "Dekabr", year: 2026, title: "Mənim ən qiymətlim 🤍", song: null, text: "Bəzi şeyləri qutuya qoyub vermək olmur, çünki elə özün mənim üçün ən böyük hədiyyəsən. Bu təqvimi də səni düşündüyüm o isti anların balaca bir izi kimi yığdım." },
-      { id: "dec-20", day: 20, month: "Dekabr", year: 2026, title: "Qış havası ❄️", song: null, text: "İçəridə isti, çöldə soyuq — bu havanın özünəməxsus bir rahatlığı var." },
-      { id: "dec-21", day: 21, month: "Dekabr", year: 2026, title: "Ən uzun gecə", song: null, text: "Bu gecə ilin ən uzun gecəsidir. Amma bundan sonra günlər yavaş-yavaş uzanacaq." },
-      { id: "dec-22", day: 22, month: "Dekabr", year: 2026, title: "Son 9 gün", song: null, text: "İlin bitməyinə az qalıb. Bu il səni tanımaq mənim üçün yaxşı xatirə oldu." },
-      { id: "dec-23", day: 23, month: "Dekabr", year: 2026, title: "Vaxt necə keçir", song: null, text: "Səninlə danışanda vaxtın necə gəlib keçdiyini çox vaxt hiss etmirəm." },
-      { id: "dec-24", day: 24, month: "Dekabr", year: 2026, title: "Düz bir ay 🤍", song: null, text: "İlk qutunu açdığımızdan düz bir ay keçdi. Ürəyindən keçən yaxşı şeylər tezliklə olsun." },
-      { id: "dec-25", day: 25, month: "Dekabr", year: 2026, title: "İşıqlar ✨", song: null, text: "İşıqlar təsadüfi yanmır — bəziləri sadəcə yol göstərmək üçün var. Sən də bu qışın ən isti tərəfisən." },
-      { id: "dec-26", day: 26, month: "Dekabr", year: 2026, title: "Son 5 gün", song: null, text: "Bu ilin ağırlığını özünlə gələn ilə aparma. Yüngül gir yeni ilə." },
-      { id: "dec-27", day: 27, month: "Dekabr", year: 2026, title: "Bir arzu 🌙", song: null, text: "Gələn ildən ən çox nə istəyirsən? Ağlında birini tut, qoy öz vaxtında gəlsin." },
-      { id: "dec-28", day: 28, month: "Dekabr", year: 2026, title: "Geri sayım", song: null, text: "İlin son günləridir. Hər günün kiçik bir dadını çıxarmağa çalış." },
-      { id: "dec-29", day: 29, month: "Dekabr", year: 2026, title: "Son 2 gün", song: null, text: "Bu il sənə nə verdi, nəyi öyrətdi — bircə dəqiqə düşün, yaxşılarını yadda saxla." },
-      { id: "dec-30", day: 30, month: "Dekabr", year: 2026, title: "Sabaha qədər", song: null, text: "38 günün sonuna cəmi bir gün qaldı. Sabah yekunlaşdırırıq." },
-      { id: "dec-31", day: 31, month: "Dekabr", year: 2026, title: "Yeni ilin mübarək! 🥂", song: null, text: "38 gün belə bitdi. Yeni il sənə can sağlığı, bol-bol rahatlıq, gülməli anlar və ürəyindən keçən hər şeyin ən yaxşısını gətirsin! ✨" }
+      { id: "nov-24", day: 24, month: "Noyabr", year: 2026, icon: "🤍", title: "İlk qutu açıldı 🤍", song: DEFAULT_SONG, text: "Hə, bax başlandı. Heç nəyi böyütmürəm, sadəcə 38 gün hər gün bura kiçik bir şey qoyacam. Ümid edirəm açanda üzündə balaca da olsa bir gülüş olar." },
+      { id: "nov-25", day: 25, month: "Noyabr", year: 2026, icon: "❄️", title: "Sakit not", song: null, text: "Bu gün mahnı qoymadım. Bəzən səs olmayanda sözlər daha yaxşı eşidilir. Özündən muğayat ol, soyuqda çox qalma." },
+      { id: "nov-26", day: 26, month: "Noyabr", year: 2026, icon: "☕", title: "Kofe bəhanəsi ☕", song: DEFAULT_SONG, text: "Hava soyuqlaşanda kofe içməyin həmişə bir bəhanəsi tapılır. Bunu say kiçik kupon kimi: istədiyin vaxt bir kofe borcum olsun." },
+      { id: "nov-27", day: 27, month: "Noyabr", year: 2026, icon: "🌆", title: "Axşamüstü", song: "song1.mp3", text: "Gün boyu o qədər boş-boş iş olur ki, axşam iki kəlmə normal danışmaq adamı xeyli yüngülləşdirir." },
+      { id: "nov-28", day: 28, month: "Noyabr", year: 2026, icon: "💌", title: "İki seçim 🤍", song: "song2.mp3", isTwoChoice: true, text: "Bu gün adi cümlə qoymadım. İkisindən birini seç — hərəsinin altında balaca bir şey gizlənib.", secretText: "Bəzən gün ərzində ağlıma gələn ilk şey sənsən, amma bunu heç vaxt səs-küylə demirəm — elə belə qalması daha xoşuma gəlir.", eveningText: "Soyuq havada səninlə danışmaq adamın içindəki o narahatlığı sakitləşdirir. Yaxşı ki varsan 🤍" },
+      { id: "nov-29", day: 29, month: "Noyabr", year: 2026, icon: "✨", title: "Təbii hal ✨", song: null, text: "Səndə ən xoşuma gələn şey o rahat, özün kimi olmağındır. Heç nəyi oynamırmış kimi görünürsən, o da adama yaxşı təsir edir." },
+      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, icon: "🎄", title: "Noyabrın sonu", song: DEFAULT_SONG, text: "Noyabr da belə getdi. Sabahdan dekabr başlayır — ilin ən səs-küylü, bir az da şirin ayı." },
+      { id: "dec-1", day: 1, month: "Dekabr", year: 2026, icon: "✨", title: "Dekabr gəldi ✨", song: DEFAULT_SONG, text: "Xoş gəldin dekabr. İşıqlar, soyuq külək, isti çay... Bu ay sənə düşərli gəlsin, planladığın işlər rahat getsin." },
+      { id: "dec-2", day: 2, month: "Dekabr", year: 2026, icon: "😌", title: "Bir az zarafat 😌", song: null, text: "Bu gün özünü yormaq yoxdur. Əgər kimsə əsəblərini korlasa, de ki «vaxtim yoxdur» — ən yaxşı taktika budur." },
+      { id: "dec-3", day: 3, month: "Dekabr", year: 2026, icon: "🤍", title: "Dekabrın üçü 🤍", song: "song4.mp3", hasHugButton: true, hugMessage: "Çöldə külək nə qədər sərin olsa da, sənin o sakit gülüşün bəsdir ki, adamın içi isinsin. Özündən muğayat ol, bu axşam da bir az sənin kimi gözəl keçsin ✨", text: "Bəzən günün bütün yorğunluğunu bircə mesajın, ya da ağlıma düşən o sakit gülüşün aparır." },
+      { id: "dec-4", day: 4, month: "Dekabr", year: 2026, icon: "❄️", title: "Dərin nəfəs", song: null, text: "Bəzən insan heç nə etmədən də yorulur. Bu gün özünə bir az vaxt ayır, telefonu bir kənara qoy." },
+      { id: "dec-5", day: 5, month: "Dekabr", year: 2026, icon: "🧣", title: "Soyuq hava 🧣", song: DEFAULT_SONG, text: "Qalın geyin, sonra «üşüdüm» deyib şikayət eləmə. Bu xəbərdarlıq idi." },
+      { id: "dec-6", day: 6, month: "Dekabr", year: 2026, icon: "⭐", title: "Uğur olsun", song: null, text: "Bu gün əlinə aldığın iş yarımçıq qalmasın. Hər şey istədiyin kimi alınsın." },
+      { id: "dec-7", day: 7, month: "Dekabr", year: 2026, icon: "📸", title: "Bir kadr 📸", song: DEFAULT_SONG, text: "Bu gün qarşına çıxan ən adi, amma xoşuna gələn bir şeyi çək saxla." },
+      { id: "dec-8", day: 8, month: "Dekabr", year: 2026, icon: "🤍", title: "Gülüş", song: null, text: "Sənin o səmimi gülüşün adamın gününü xeyli yumşaldır." },
+      { id: "dec-9", day: 9, month: "Dekabr", year: 2026, icon: "🍰", title: "Şirniyyat kuponu 🍰", song: null, text: "Bu da ikinci kupon: hansı şirniyyatı sevirsənsə, vaxtını sən seçirsən, qalanı məndən." },
+      { id: "dec-10", day: 10, month: "Dekabr", year: 2026, icon: "❄️", title: "İlk ongünlük", song: null, text: "Dekabrın ilk 10 günü bitdi." },
+      { id: "dec-11", day: 11, month: "Dekabr", year: 2026, icon: "🧸", title: "Kiçik bir qonaq 🧸", song: null, isBearDec11: true, text: "Sinəsindəki ürəyə toxun." },
+      { id: "dec-12", day: 12, month: "Dekabr", year: 2026, icon: "🤍", title: "Sadəcə belə 🤍", song: null, text: "Heç bir xüsusi səbəb yoxdur. Yaxşı ki varsan." },
+      { id: "dec-13", day: 13, month: "Dekabr", year: 2026, icon: "🍀", title: "13 rəqəmi 🍀", song: null, text: "Bu gün sənin üçün yaxşı keçsin." },
+      { id: "dec-14", day: 14, month: "Dekabr", year: 2026, icon: "🚶‍♀️", title: "Gəzinti kuponu 🚶‍♀️", song: null, text: "Kupon: tələsmədən gəzmək və hər mövzudan danışmaq." },
+      { id: "dec-15", day: 15, month: "Dekabr", year: 2026, icon: "🎄", title: "Ayın yarısı", song: null, text: "Dekabrın ortası! Əhvalın yüngül olsun." },
+      { id: "dec-16", day: 16, month: "Dekabr", year: 2026, icon: "🌙", title: "Uzaqdan təsir", song: null, text: "Səninlə danışanda adamın özündə də bir sakitlik yaranır." },
+      { id: "dec-17", day: 17, month: "Dekabr", year: 2026, icon: "❄️", title: "Yavaşla", song: null, text: "Bu axşam bir az yavaşla." },
+      { id: "dec-18", day: 18, month: "Dekabr", year: 2026, icon: "✨", title: "Detallar", song: null, text: "Səndəki o kiçik detallar həqiqətən fərqli görünür." },
+      { id: "dec-19", day: 19, month: "Dekabr", year: 2026, icon: "🤍", title: "Mənim ən qiymətlim 🤍", song: null, text: "Bu təqvimi səni düşündüyüm o isti anların balaca bir izi kimi yığdım." },
+      { id: "dec-20", day: 20, month: "Dekabr", year: 2026, icon: "❄️", title: "Qış havası ❄️", song: null, text: "İçəridə isti, çöldə soyuq — bu havanın özünəməxsus bir rahatlığı var." },
+      { id: "dec-21", day: 21, month: "Dekabr", year: 2026, icon: "🌙", title: "Ən uzun gecə", song: null, text: "Bu gecə ilin ən uzun gecəsidir. Bundan sonra günlər uzanacaq." },
+      { id: "dec-22", day: 22, month: "Dekabr", year: 2026, icon: "⏳", title: "Son 9 gün", song: null, text: "Bu il səni tanımaq mənim üçün yaxşı xatirə oldu." },
+      { id: "dec-23", day: 23, month: "Dekabr", year: 2026, icon: "🕰️", title: "Vaxt necə keçir", song: null, text: "Səninlə danışanda vaxtın necə gəlib keçdiyini hiss etmirəm." },
+      { id: "dec-24", day: 24, month: "Dekabr", year: 2026, icon: "🤍", title: "Düz bir ay 🤍", song: null, text: "İlk qutunu açdığımızdan düz bir ay keçdi." },
+      { id: "dec-25", day: 25, month: "Dekabr", year: 2026, icon: "✨", title: "İşıqlar ✨", song: null, text: "Şəhərdə nə qədər işıq yansa da, mənim üçün ən aydın nöqtə sənin səsinlə başlayan o kiçik sakitlikdir." },
+      { id: "dec-26", day: 26, month: "Dekabr", year: 2026, icon: "❄️", title: "Son 5 gün", song: null, text: "Yüngül gir yeni ilə." },
+      { id: "dec-27", day: 27, month: "Dekabr", year: 2026, icon: "🌙", title: "Bir arzu 🌙", song: null, text: "Gələn ildən ən çox nə istəyirsən?" },
+      { id: "dec-28", day: 28, month: "Dekabr", year: 2026, icon: "⏳", title: "Geri sayım", song: null, text: "Hər günün kiçik bir dadını çıxar." },
+      { id: "dec-29", day: 29, month: "Dekabr", year: 2026, icon: "💭", title: "Son 2 gün", song: null, text: "Yaxşılarını yadda saxla." },
+      { id: "dec-30", day: 30, month: "Dekabr", year: 2026, icon: "✨", title: "Sabaha qədər", song: null, text: "Sabah yekunlaşdırırıq." },
+      { id: "dec-31", day: 31, month: "Dekabr", year: 2026, icon: "🥂", title: "Yeni ilin mübarək! 🥂", song: null, text: "38 gün belə bitdi. Yeni il sənə ən yaxşısını gətirsin! ✨" }
     ];
-    const SECRET_JAN_1 = { id: "jan-1-2027", day: 1, month: "Yanvar", year: 2027, isSecretJan1: true, title: "2027 — Səninlə 🤍", song: null, text: "Hərkəs yeni ilə, sən illərimə.\n\nBu vaxta qədər özümü saxladığım nə varsa, bax burda açılır: sən mənim üçün sadəcə bir günün, bir ayın ya da bir ilin adamı deyilsən. Yeni il xoş gəlsin, amma ən gözəli sənin olduğun hər gün olsun." };
 
-    const STORAGE_KEY = "winter_archive_split_v2";
-    const introGateEl = document.getElementById("introGate");
-    const enterBtn = document.getElementById("enterBtn");
-    const railListEl = document.getElementById("railList");
-    const railCountEl = document.getElementById("railCount");
-    const swipeZoneEl = document.getElementById("swipeZone");
-    const letterSheetEl = document.getElementById("letterSheet");
-    const prevPageBtn = document.getElementById("prevPageBtn");
-    const nextPageBtn = document.getElementById("nextPageBtn");
-    const pageDateEl = document.getElementById("pageDate");
-    const pageCounterEl = document.getElementById("pageCounter");
-    const pageTitleEl = document.getElementById("pageTitle");
-    const pageTextEl = document.getElementById("pageText");
-    const bearStageEl = document.getElementById("bearStage");
-    const bearBtn = document.getElementById("bearBtn");
-    const bearHeartGroup = document.getElementById("bearHeartGroup");
-    const choiceBoxEl = document.getElementById("choiceBox");
-    const choiceSecretBtn = document.getElementById("choiceSecretBtn");
-    const choiceEveningBtn = document.getElementById("choiceEveningBtn");
-    const choiceRevealEl = document.getElementById("choiceReveal");
-    const sealedBoxEl = document.getElementById("sealedBox");
-    const sealedPreviewEl = document.getElementById("sealedPreview");
-    const sealTriggerBtn = document.getElementById("sealTriggerBtn");
-    const sealedRevealEl = document.getElementById("sealedReveal");
-    const hugBoxEl = document.getElementById("hugBox");
-    const hugBtn = document.getElementById("hugBtn");
-    const hugNoteEl = document.getElementById("hugNote");
-    const audioBoxEl = document.getElementById("audioBox");
-    const audioPlayerEl = document.getElementById("audioPlayer");
-    const playToggleBtn = document.getElementById("playToggleBtn");
-    const seekTrackEl = document.getElementById("seekTrack");
-    const seekFillEl = document.getElementById("seekFill");
-    const heartLayerEl = document.getElementById("heartLayer");
+    const colors = ["c-red", "c-cream", "c-green", "c-gold"];
+    const shelfEl = document.getElementById("shelf");
+    const modalEl = document.getElementById("modal");
+    const mDateEl = document.getElementById("mDate");
+    const mTitleEl = document.getElementById("mTitle");
+    const mTextEl = document.getElementById("mText");
+    const mAudioEl = document.getElementById("mAudio");
+    const mChoiceEl = document.getElementById("mChoice");
+    const mHugEl = document.getElementById("mHug");
+    const mBearEl = document.getElementById("mBear");
+    const choiceOutEl = document.getElementById("choiceOut");
+    const hugOutEl = document.getElementById("hugOut");
+    const bearOutEl = document.getElementById("bearOut");
 
-    let activeTwo = null, activeSealed = null, activeHug = null, currentIdx = 0;
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let activeEntry = null;
 
-    enterBtn.addEventListener("click", () => {
-      introGateEl.classList.add("open");
-      document.body.classList.add("entered");
-      spawnHearts(9);
+    function isUnlocked(e) {
+      const d = new Date(e.year, e.month === "Noyabr" ? 10 : 11, e.day);
+      return d <= todayStart;
+    }
+
+    ENTRIES.forEach((entry, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const unlocked = isUnlocked(entry);
+      btn.className = `slot ${colors[idx % colors.length]}`;
+      btn.disabled = !unlocked;
+      btn.innerHTML = `
+        <span class="ribbon"></span>
+        <span class="slot-icon">${unlocked ? entry.icon : "🔒"}</span>
+        <div>
+          <div class="slot-day">${entry.day}</div>
+          <div class="slot-month">${entry.month.slice(0, 3)}</div>
+        </div>
+      `;
+      btn.addEventListener("click", () => openEntry(entry));
+      shelfEl.appendChild(btn);
     });
 
-    function syncPlayerUI() {
-      const playing = !audioPlayerEl.paused && !audioPlayerEl.ended && Boolean(audioPlayerEl.getAttribute("src"));
-      audioBoxEl.classList.toggle("playing", playing);
-      playToggleBtn.textContent = playing ? "❚❚" : "▶";
-      const dur = audioPlayerEl.duration || 0;
-      seekFillEl.style.width = `${dur > 0 ? Math.min(100, Math.max(0, (audioPlayerEl.currentTime / dur) * 100)) : 0}%`;
-    }
+    function openEntry(entry) {
+      activeEntry = entry;
+      mDateEl.textContent = `✦ ${entry.day} ${entry.month} · ${entry.year}`;
+      mTitleEl.textContent = entry.title;
+      mTextEl.textContent = entry.text;
 
-    playToggleBtn.addEventListener("click", () => {
-      if (!audioPlayerEl.getAttribute("src")) return;
-      if (audioPlayerEl.paused) audioPlayerEl.play().catch(() => {}); else audioPlayerEl.pause();
-      syncPlayerUI();
-    });
+      mChoiceEl.classList.toggle("active", Boolean(entry.isTwoChoice));
+      choiceOutEl.style.display = "none";
 
-    seekTrackEl.addEventListener("click", (e) => {
-      const dur = audioPlayerEl.duration || 0;
-      if (dur <= 0) return;
-      const r = seekTrackEl.getBoundingClientRect();
-      audioPlayerEl.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * dur;
-      syncPlayerUI();
-    });
+      mHugEl.classList.toggle("active", Boolean(entry.hasHugButton));
+      hugOutEl.style.display = "none";
 
-    audioPlayerEl.addEventListener("play", syncPlayerUI);
-    audioPlayerEl.addEventListener("pause", syncPlayerUI);
-    audioPlayerEl.addEventListener("timeupdate", syncPlayerUI);
-    audioPlayerEl.addEventListener("loadedmetadata", syncPlayerUI);
-    audioPlayerEl.addEventListener("ended", () => { audioPlayerEl.currentTime = 0; syncPlayerUI(); });
+      mBearEl.classList.toggle("active", Boolean(entry.isBearDec11));
+      bearOutEl.style.display = "none";
 
-    function getOpenedSet() {
-      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["dec-20"]')); }
-      catch { return new Set(["dec-20"]); }
-    }
-    function saveOpenedSet(set) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); } catch {} }
-    function getEntryDate(e) { return new Date(e.year, e.month === "Noyabr" ? 10 : (e.month === "Dekabr" ? 11 : 0), e.day); }
-    function getTodayStart() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
-    function isUnlocked(e, t) { return e.isSecretJan1 ? getOpenedSet().has("dec-31") && getEntryDate(e) <= t : getEntryDate(e) <= t; }
-    function getVisibleEntries() { return getOpenedSet().has("dec-31") ? [...ENTRIES, SECRET_JAN_1] : ENTRIES; }
-
-    function spawnHearts(count = 7) {
-      const icons = ["🤍", "✨", "❄️", "💖"];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("span");
-        el.className = "floating-heart";
-        el.textContent = icons[i % icons.length];
-        el.style.left = `${15 + Math.random() * 70}%`;
-        el.style.top = `${55 + Math.random() * 30}%`;
-        el.style.setProperty("--dx", `${(Math.random() - 0.5) * 150}px`);
-        heartLayerEl.appendChild(el);
-        setTimeout(() => el.remove(), 2350);
-      }
-    }
-
-    function emitBearLove() {
-      const r = bearHeartGroup.getBoundingClientRect();
-      const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
-      for (let i = 0; i < 12; i++) {
-        const tag = document.createElement("span");
-        tag.className = "bear-love-tag";
-        tag.textContent = "I love you 🤍";
-        tag.style.left = `${ox}px`; tag.style.top = `${oy}px`;
-        const a = -Math.PI * 0.92 + Math.random() * Math.PI * 0.84, d = 90 + Math.random() * 130;
-        tag.style.setProperty("--bx", `${Math.cos(a) * d}px`);
-        tag.style.setProperty("--by", `${Math.sin(a) * d - 25}px`);
-        document.body.appendChild(tag);
-        setTimeout(() => tag.remove(), 2350);
-      }
-      bearBtn.classList.remove("hugging"); void bearBtn.offsetWidth; bearBtn.classList.add("hugging");
-      spawnHearts(9);
-    }
-
-    bearBtn.addEventListener("click", emitBearLove);
-    choiceSecretBtn.addEventListener("click", () => { if (!activeTwo) return; choiceSecretBtn.classList.add("selected"); choiceEveningBtn.classList.remove("selected"); choiceRevealEl.style.display = "block"; choiceRevealEl.textContent = activeTwo.secretText; spawnHearts(6); });
-    choiceEveningBtn.addEventListener("click", () => { if (!activeTwo) return; choiceEveningBtn.classList.add("selected"); choiceSecretBtn.classList.remove("selected"); choiceRevealEl.style.display = "block"; choiceRevealEl.textContent = activeTwo.eveningText; spawnHearts(6); });
-    sealTriggerBtn.addEventListener("click", () => { if (!activeSealed) return; sealTriggerBtn.style.display = "none"; sealedRevealEl.style.display = "block"; sealedRevealEl.textContent = activeSealed.sealedReveal; spawnHearts(7); });
-    hugBtn.addEventListener("click", () => { if (!activeHug) return; hugNoteEl.style.display = "block"; hugNoteEl.textContent = activeHug.hugMessage; spawnHearts(8); });
-
-    function renderRail(entries, todayStart) {
-      railListEl.innerHTML = "";
-      const unlocked = entries.filter((e) => isUnlocked(e, todayStart)).length;
-      railCountEl.textContent = `${unlocked}/${entries.length}`;
-      entries.forEach((e, i) => {
-        const ok = isUnlocked(e, todayStart);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "day-node" + (i === currentIdx ? " active" : "");
-        btn.disabled = !ok;
-        btn.innerHTML = `<span>${ok ? `${e.day} ${e.month.slice(0, 3)}` : `🔒 ${e.day}`}</span><span>${i === currentIdx ? "•" : ""}</span>`;
-        if (ok) btn.addEventListener("click", () => goToPage(i, i >= currentIdx ? "next" : "prev"));
-        railListEl.appendChild(btn);
-      });
-    }
-
-    function renderPage(dir = "next") {
-      const entries = getVisibleEntries();
-      const todayStart = getTodayStart();
-      const opened = getOpenedSet();
-      currentIdx = Math.max(0, Math.min(currentIdx, entries.length - 1));
-      const e = entries[currentIdx];
-      opened.add(e.id); saveOpenedSet(opened);
-
-      const unlocked = entries.filter((x) => isUnlocked(x, todayStart)).length;
-      pageDateEl.textContent = `✦ ${e.day} ${e.month} · ${e.year}`;
-      pageCounterEl.textContent = `${currentIdx + 1} / ${unlocked}`;
-      pageTitleEl.textContent = e.title;
-
-      pageTextEl.style.display = e.isBearDec11 ? "none" : "block";
-      pageTextEl.textContent = e.text;
-      bearStageEl.classList.toggle("active", Boolean(e.isBearDec11));
-
-      choiceBoxEl.classList.toggle("active", Boolean(e.isTwoChoice));
-      sealedBoxEl.classList.toggle("active", Boolean(e.isSealedNote));
-      hugBoxEl.classList.toggle("active", Boolean(e.hasHugButton));
-
-      activeTwo = e.isTwoChoice ? e : null;
-      activeSealed = e.isSealedNote ? e : null;
-      activeHug = e.hasHugButton ? e : null;
-
-      choiceSecretBtn.classList.remove("selected"); choiceEveningBtn.classList.remove("selected");
-      choiceRevealEl.style.display = "none";
-      sealTriggerBtn.style.display = "inline-flex";
-      sealedPreviewEl.textContent = e.sealedPreview || "";
-      sealedRevealEl.style.display = "none";
-      hugNoteEl.style.display = "none";
-
-      letterSheetEl.classList.toggle("jan1-theme", Boolean(e.isSecretJan1));
-
-      if (e.song) {
-        audioBoxEl.style.display = "block";
-        if (audioPlayerEl.getAttribute("src") !== e.song) audioPlayerEl.src = e.song;
-        audioPlayerEl.currentTime = 0; audioPlayerEl.play().catch(() => {}); syncPlayerUI();
+      if (entry.song) {
+        mAudioEl.src = entry.song;
+        mAudioEl.style.display = "block";
+        mAudioEl.play().catch(() => {});
       } else {
-        audioPlayerEl.pause(); audioPlayerEl.removeAttribute("src"); audioBoxEl.style.display = "none"; syncPlayerUI();
+        mAudioEl.pause();
+        mAudioEl.removeAttribute("src");
+        mAudioEl.style.display = "none";
       }
 
-      letterSheetEl.classList.remove("enter-next", "enter-prev");
-      void letterSheetEl.offsetWidth;
-      letterSheetEl.classList.add(dir === "prev" ? "enter-prev" : "enter-next");
-
-      prevPageBtn.disabled = currentIdx <= 0;
-      const next = entries[currentIdx + 1];
-      nextPageBtn.disabled = !next || !isUnlocked(next, todayStart);
-      renderRail(entries, todayStart);
+      modalEl.classList.add("open");
     }
 
-    function goToPage(i, dir) {
-      const entries = getVisibleEntries();
-      const todayStart = getTodayStart();
-      if (i < 0 || i >= entries.length || !isUnlocked(entries[i], todayStart)) return;
-      currentIdx = i;
-      renderPage(dir);
-    }
-
-    prevPageBtn.addEventListener("click", () => goToPage(currentIdx - 1, "prev"));
-    nextPageBtn.addEventListener("click", () => goToPage(currentIdx + 1, "next"));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft" && !prevPageBtn.disabled) goToPage(currentIdx - 1, "prev");
-      if (e.key === "ArrowRight" && !nextPageBtn.disabled) goToPage(currentIdx + 1, "next");
+    document.getElementById("closeModal").addEventListener("click", () => {
+      modalEl.classList.remove("open");
+      mAudioEl.pause();
+    });
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) {
+        modalEl.classList.remove("open");
+        mAudioEl.pause();
+      }
     });
 
-    let tx = 0, ty = 0;
-    swipeZoneEl.addEventListener("touchstart", (e) => { if (e.touches.length) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
-    swipeZoneEl.addEventListener("touchend", (e) => {
-      if (!e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-        if (dx < 0 && !nextPageBtn.disabled) goToPage(currentIdx + 1, "next");
-        if (dx > 0 && !prevPageBtn.disabled) goToPage(currentIdx - 1, "prev");
-      }
-    }, { passive: true });
-
-    const initial = getVisibleEntries(), today = getTodayStart();
-    const unlockedIndices = initial.map((e, i) => (isUnlocked(e, today) ? i : -1)).filter((i) => i !== -1);
-    currentIdx = unlockedIndices.length ? unlockedIndices[unlockedIndices.length - 1] : 0;
-    renderPage("next");
+    document.getElementById("btnSecret").addEventListener("click", () => {
+      if (!activeEntry?.secretText) return;
+      choiceOutEl.style.display = "block";
+      choiceOutEl.textContent = activeEntry.secretText;
+    });
+    document.getElementById("btnEvening").addEventListener("click", () => {
+      if (!activeEntry?.eveningText) return;
+      choiceOutEl.style.display = "block";
+      choiceOutEl.textContent = activeEntry.eveningText;
+    });
+    document.getElementById("btnHug").addEventListener("click", () => {
+      if (!activeEntry?.hugMessage) return;
+      hugOutEl.style.display = "block";
+      hugOutEl.textContent = activeEntry.hugMessage;
+    });
+    document.getElementById("btnBear").addEventListener("click", () => {
+      bearOutEl.style.display = "block";
+    });
   </script>
 </body>
 </html>
