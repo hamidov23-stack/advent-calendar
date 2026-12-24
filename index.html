@@ -3,238 +3,465 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>2026–2027 Qış Arxivi</title>
+  <title>2026–2027 Qış Təqvimi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --house-red: #9f231f;
+      --house-red-dark: #6f1513;
+      --wood-frame: #c89b6e;
+      --glow: #ffdca8;
+      --gold: #ebd2a8;
+      --ink: #f6f8fc;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+
     body {
       min-height: 100dvh;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(180deg, #cfd3d8 0%, #aeb5be 55%, #4a3525 100%);
-      color: #1e232a;
-      padding: 18px 12px 48px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(164, 204, 245, 0.22), transparent 52%),
+        linear-gradient(180deg, #1b2e46 0%, #2d4763 46%, #455c72 78%, #dce6f0 100%);
+      padding: max(16px, env(safe-area-inset-top)) 12px calc(52px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
+      position: relative;
+      overflow-x: clip;
     }
 
-    .house-wrap {
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
       width: 100%;
-      max-width: 560px;
-      position: relative;
-      padding-top: 92px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
     }
 
-    /* Roof + Garland */
-    .roof {
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 780px;
+      padding-top: 8px;
+    }
+
+    /* Roof & Signboard */
+    .roof-wrap {
       position: relative;
       width: 100%;
-      height: 120px;
-      margin-bottom: -14px;
-      z-index: 2;
+      height: 170px;
+      margin-bottom: -16px;
+      z-index: 3;
       display: flex;
       justify-content: center;
       align-items: flex-end;
     }
-    .roof::before {
-      content: "";
+
+    .roof-triangle {
       position: absolute;
       inset: 0;
-      background: #b92b27;
-      clip-path: polygon(50% 0%, 2% 100%, 98% 100%);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      background: linear-gradient(180deg, #b82924, var(--house-red-dark));
+      clip-path: polygon(50% 0%, 1% 100%, 99% 100%);
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
     }
-    .garland {
+
+    .roof-snow {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 102%;
+      height: 100%;
+      background: linear-gradient(180deg, #ffffff, #e6eef7);
+      clip-path: polygon(50% 0%, 3% 98%, 12% 98%, 50% 14%, 88% 98%, 97% 98%);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+
+    .chimney {
+      position: absolute;
+      top: 12px;
+      right: 17%;
+      width: 48px;
+      height: 62px;
+      background: linear-gradient(90deg, #7c3f34, #592b23);
+      border-radius: 4px 4px 0 0;
+      border-top: 6px solid #eef5fc;
+      z-index: 1;
+    }
+
+    .signboard {
       position: relative;
-      z-index: 3;
-      background: linear-gradient(90deg, #1b4d32, #2b6e47, #1b4d32);
-      color: #fff3d6;
-      padding: 8px 20px;
-      border-radius: 999px;
-      border: 2px solid #d43832;
+      z-index: 4;
+      margin-bottom: 24px;
+      padding: 12px 26px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #275842, #17382a);
+      border: 3px solid #d5ab6c;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(255, 224, 163, 0.25);
+      text-align: center;
+    }
+
+    .sign-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .sign-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
+      font-style: italic;
+      font-size: clamp(1.45rem, 4.2vw, 2.1rem);
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-      margin-bottom: 18px;
+      color: #fff6e5;
+      line-height: 1.08;
     }
 
-    /* Red Shelf Cabinet */
-    .shelf {
-      background: #b92b27;
-      border: 8px solid #961f1c;
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      box-shadow: 0 24px 50px rgba(0,0,0,0.38);
-    }
-
-    .slot {
-      aspect-ratio: 3 / 4;
-      border-radius: 8px;
-      border: none;
-      padding: 8px 6px;
-      cursor: pointer;
+    /* Red Cabin Wall */
+    .cabin {
       position: relative;
+      z-index: 2;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 2px,
+          transparent 2px,
+          transparent 26px
+        ),
+        linear-gradient(180deg, #ad2621, var(--house-red-dark));
+      border: 8px solid #7d1815;
+      border-radius: 14px;
+      padding: 18px 14px 22px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 640px) {
+      .cabin { padding: 24px 22px 28px; }
+    }
+
+    .windows-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .windows-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 760px) {
+      .windows-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 15px;
+      }
+    }
+
+    /* Interactive 3D Window / Door */
+    .win-slot {
+      perspective: 900px;
+      aspect-ratio: 4 / 5;
+    }
+
+    .win-btn {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transform-style: preserve-3d;
+    }
+
+    .win-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .win-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px 26px 10px 10px;
+      padding: 5px;
+      background: linear-gradient(145deg, #e7c598, #8c5c36);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35), 0 8px 16px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+    }
+
+    .win-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 22px 22px 7px 7px;
+      background: radial-gradient(circle at 50% 35%, #fff3c4, #e59b49 70%, #733818 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #2b1409;
+      box-shadow: inset 0 0 18px rgba(255, 232, 163, 0.85);
+    }
+
+    .win-btn:disabled .win-inner {
+      background: linear-gradient(180deg, #273242, #151c26);
+      color: rgba(235, 210, 168, 0.65);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .win-door {
+      position: absolute;
+      inset: 5px;
+      border-radius: 22px 22px 7px 7px;
+      background: linear-gradient(160deg, var(--shutter, #c53b33), #721916);
+      border: 2px solid rgba(255, 231, 189, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25), 0 6px 12px rgba(0,0,0,0.28);
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      padding: 8px 6px;
+      color: #fff8ea;
+      transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.4s ease;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.35);
     }
-    .slot:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); }
-    .slot:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .slot.c-red { background: #c93b34; color: #fff; }
-    .slot.c-green { background: #1c6b4b; color: #fff; }
-    .slot.c-cream { background: #f4efe6; color: #242930; }
-    .slot.c-gold { background: #e8cfa0; color: #242930; }
-
-    .ribbon {
-      width: 18px;
-      height: 10px;
-      border-radius: 999px;
-      background: #e11d48;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    .win-btn.opened .win-door {
+      transform: rotateY(-112deg);
+      opacity: 0.18;
+      pointer-events: none;
     }
-    .slot-day {
+
+    .win-snow-cap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background: linear-gradient(180deg, #ffffff, #dce8f5);
+      border-radius: 22px 22px 12px 12px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .win-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
       font-weight: 700;
       line-height: 1;
+      margin-top: 8px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
-    .slot-month {
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-    .slot-icon { font-size: 1.35rem; }
 
-    .snow-base {
+    .win-month {
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .win-art {
+      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    .win-inner-art {
+      font-size: 1.5rem;
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .win-inner-label {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .snow-drifts {
       width: 104%;
       margin-left: -2%;
-      height: 28px;
-      background: #f7f9fc;
-      border-radius: 999px;
-      margin-top: -8px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      height: 36px;
+      margin-top: -10px;
+      background: radial-gradient(ellipse at 20% 0%, #ffffff 45%, #dbe7f4 100%);
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
     }
 
-    /* Reader Modal */
+    /* Letter Modal */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(8, 11, 18, 0.72);
-      backdrop-filter: blur(8px);
+      z-index: 120;
+      background: rgba(7, 11, 19, 0.76);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 100;
     }
+
     .modal.open { display: flex; }
 
     .modal-card {
       width: 100%;
-      max-width: 480px;
-      background: #141c2c;
-      color: #f4f7fc;
-      border: 1px solid rgba(235, 210, 168, 0.35);
-      border-radius: 24px;
+      max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #1a2538, #0f1624);
+      border: 1px solid rgba(235, 210, 168, 0.38);
+      border-radius: 26px;
       padding: 24px 20px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
+
+    .modal-card.jan1 {
+      border-color: var(--gold);
+      background: radial-gradient(circle at 50% 8%, rgba(235, 210, 168, 0.18), transparent 55%), #121929;
+    }
+
     .modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
-      color: #ebd2a8;
-      font-style: italic;
+      color: var(--gold);
       font-family: 'Lora', serif;
+      font-style: italic;
     }
+
     .close-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
       color: #fff;
       cursor: pointer;
     }
+
     .modal-title {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 2rem;
+      font-size: clamp(1.75rem, 6vw, 2.4rem);
       margin-bottom: 12px;
+      line-height: 1.12;
     }
+
     .modal-text {
       font-family: 'Lora', serif;
       font-size: 1.08rem;
-      line-height: 1.78;
+      line-height: 1.8;
       white-space: pre-line;
       margin-bottom: 16px;
+      overflow-wrap: anywhere;
     }
-    .extra-box { margin-bottom: 14px; display: none; }
-    .extra-box.active { display: block; }
+
+    .extra { display: none; margin-bottom: 14px; }
+    .extra.active { display: block; }
+
     .pill-btn {
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid #ebd2a8;
-      background: rgba(235,210,168,0.18);
+      border: 1px solid var(--gold);
+      background: rgba(235, 210, 168, 0.16);
       color: #fff;
+      font-family: 'Lora', serif;
+      font-style: italic;
       cursor: pointer;
       margin: 4px 6px 4px 0;
     }
+
     .note-box {
       margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px dashed rgba(235,210,168,0.5);
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1px dashed rgba(235, 210, 168, 0.5);
+      background: rgba(255, 255, 255, 0.04);
       font-family: 'Lora', serif;
       font-style: italic;
       white-space: pre-line;
+      line-height: 1.72;
     }
-    audio { width: 100%; margin-top: 6px; }
+
+    .bear-wrap { text-align: center; }
+    .bear-svg { width: 170px; height: auto; cursor: pointer; }
+
+    audio { width: 100%; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <div class="house-wrap">
-    <div class="roof">
-      <div class="garland">2026 – 2027 Qış Təqvimi</div>
+  <canvas id="snowCanvas"></canvas>
+
+  <div class="scene">
+    <div class="roof-wrap">
+      <div class="chimney"></div>
+      <div class="roof-triangle"></div>
+      <div class="roof-snow"></div>
+      <div class="signboard">
+        <div class="sign-kicker">2026 – 2027</div>
+        <div class="sign-title">Qış Təqvimi</div>
+      </div>
     </div>
-    <div class="shelf" id="shelf"></div>
-    <div class="snow-base"></div>
+
+    <main class="cabin">
+      <div class="windows-grid" id="grid"></div>
+    </main>
+    <div class="snow-drifts"></div>
   </div>
 
   <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-card">
+    <div class="modal-card" id="modalCard">
       <div class="modal-top">
         <span id="mDate"></span>
-        <button type="button" class="close-btn" id="closeModal">✕</button>
+        <button type="button" class="close-btn" id="closeModal" aria-label="Bağla">✕</button>
       </div>
       <h2 class="modal-title" id="mTitle"></h2>
       <p class="modal-text" id="mText"></p>
 
-      <div class="extra-box" id="mChoice">
+      <div class="extra" id="mChoice">
         <button type="button" class="pill-btn" id="btnSecret">💌 Sənə bir sirr</button>
         <button type="button" class="pill-btn" id="btnEvening">🌙 Bu axşamlıq bir söz</button>
         <div class="note-box" id="choiceOut" style="display:none;"></div>
       </div>
 
-      <div class="extra-box" id="mHug">
+      <div class="extra" id="mSealed">
+        <button type="button" class="pill-btn" id="btnSeal">✨ Kiçik bir notu arala</button>
+        <div class="note-box" id="sealOut" style="display:none;"></div>
+      </div>
+
+      <div class="extra" id="mHug">
         <button type="button" class="pill-btn" id="btnHug">İsti bir qucaq 🤍</button>
         <div class="note-box" id="hugOut" style="display:none;"></div>
       </div>
 
-      <div class="extra-box" id="mBear">
-        <button type="button" class="pill-btn" id="btnBear">🧸 Ayıcığın ürəyinə bas</button>
+      <div class="extra bear-wrap" id="mBear">
+        <svg class="bear-svg" id="bearSvg" viewBox="0 0 220 220" role="img" aria-label="Ayıcıq">
+          <circle cx="58" cy="54" r="26" fill="#d99b78" /><circle cx="58" cy="54" r="15" fill="#f3c5ab" />
+          <circle cx="162" cy="54" r="26" fill="#d99b78" /><circle cx="162" cy="54" r="15" fill="#f3c5ab" />
+          <ellipse cx="110" cy="156" rx="48" ry="44" fill="#d99b78" /><ellipse cx="110" cy="160" rx="28" ry="26" fill="#f5d0b8" />
+          <circle cx="110" cy="96" r="52" fill="#e0a482" />
+          <circle cx="90" cy="91" r="6.5" fill="#2b1720" /><circle cx="130" cy="91" r="6.5" fill="#2b1720" />
+          <ellipse cx="110" cy="105" rx="17" ry="13" fill="#f7d6c0" />
+          <ellipse cx="110" cy="100" rx="6.5" ry="4.5" fill="#4a2534" />
+          <path d="M110 171 C110 171 91 159 91 146 C91 139 97 134 103 134 C107 134 109.5 136.5 110 139 C110.5 136.5 113 134 117 134 C123 134 129 139 129 146 C129 159 110 171 110 171 Z" fill="#ff2e63" />
+        </svg>
         <div class="note-box" id="bearOut" style="display:none;">I love you 🤍</div>
       </div>
 
@@ -245,95 +472,153 @@
   <script>
     const DEFAULT_SONG = "song.mp3";
     const ENTRIES = [
-      { id: "nov-24", day: 24, month: "Noyabr", year: 2026, icon: "🤍", title: "İlk qutu açıldı 🤍", song: DEFAULT_SONG, text: "Hə, bax başlandı. Heç nəyi böyütmürəm, sadəcə 38 gün hər gün bura kiçik bir şey qoyacam. Ümid edirəm açanda üzündə balaca da olsa bir gülüş olar." },
-      { id: "nov-25", day: 25, month: "Noyabr", year: 2026, icon: "❄️", title: "Sakit not", song: null, text: "Bu gün mahnı qoymadım. Bəzən səs olmayanda sözlər daha yaxşı eşidilir. Özündən muğayat ol, soyuqda çox qalma." },
-      { id: "nov-26", day: 26, month: "Noyabr", year: 2026, icon: "☕", title: "Kofe bəhanəsi ☕", song: DEFAULT_SONG, text: "Hava soyuqlaşanda kofe içməyin həmişə bir bəhanəsi tapılır. Bunu say kiçik kupon kimi: istədiyin vaxt bir kofe borcum olsun." },
-      { id: "nov-27", day: 27, month: "Noyabr", year: 2026, icon: "🌆", title: "Axşamüstü", song: "song1.mp3", text: "Gün boyu o qədər boş-boş iş olur ki, axşam iki kəlmə normal danışmaq adamı xeyli yüngülləşdirir." },
-      { id: "nov-28", day: 28, month: "Noyabr", year: 2026, icon: "💌", title: "İki seçim 🤍", song: "song2.mp3", isTwoChoice: true, text: "Bu gün adi cümlə qoymadım. İkisindən birini seç — hərəsinin altında balaca bir şey gizlənib.", secretText: "Bəzən gün ərzində ağlıma gələn ilk şey sənsən, amma bunu heç vaxt səs-küylə demirəm — elə belə qalması daha xoşuma gəlir.", eveningText: "Soyuq havada səninlə danışmaq adamın içindəki o narahatlığı sakitləşdirir. Yaxşı ki varsan 🤍" },
-      { id: "nov-29", day: 29, month: "Noyabr", year: 2026, icon: "✨", title: "Təbii hal ✨", song: null, text: "Səndə ən xoşuma gələn şey o rahat, özün kimi olmağındır. Heç nəyi oynamırmış kimi görünürsən, o da adama yaxşı təsir edir." },
-      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, icon: "🎄", title: "Noyabrın sonu", song: DEFAULT_SONG, text: "Noyabr da belə getdi. Sabahdan dekabr başlayır — ilin ən səs-küylü, bir az da şirin ayı." },
-      { id: "dec-1", day: 1, month: "Dekabr", year: 2026, icon: "✨", title: "Dekabr gəldi ✨", song: DEFAULT_SONG, text: "Xoş gəldin dekabr. İşıqlar, soyuq külək, isti çay... Bu ay sənə düşərli gəlsin, planladığın işlər rahat getsin." },
-      { id: "dec-2", day: 2, month: "Dekabr", year: 2026, icon: "😌", title: "Bir az zarafat 😌", song: null, text: "Bu gün özünü yormaq yoxdur. Əgər kimsə əsəblərini korlasa, de ki «vaxtim yoxdur» — ən yaxşı taktika budur." },
-      { id: "dec-3", day: 3, month: "Dekabr", year: 2026, icon: "🤍", title: "Dekabrın üçü 🤍", song: "song4.mp3", hasHugButton: true, hugMessage: "Çöldə külək nə qədər sərin olsa da, sənin o sakit gülüşün bəsdir ki, adamın içi isinsin. Özündən muğayat ol, bu axşam da bir az sənin kimi gözəl keçsin ✨", text: "Bəzən günün bütün yorğunluğunu bircə mesajın, ya da ağlıma düşən o sakit gülüşün aparır." },
-      { id: "dec-4", day: 4, month: "Dekabr", year: 2026, icon: "❄️", title: "Dərin nəfəs", song: null, text: "Bəzən insan heç nə etmədən də yorulur. Bu gün özünə bir az vaxt ayır, telefonu bir kənara qoy." },
-      { id: "dec-5", day: 5, month: "Dekabr", year: 2026, icon: "🧣", title: "Soyuq hava 🧣", song: DEFAULT_SONG, text: "Qalın geyin, sonra «üşüdüm» deyib şikayət eləmə. Bu xəbərdarlıq idi." },
-      { id: "dec-6", day: 6, month: "Dekabr", year: 2026, icon: "⭐", title: "Uğur olsun", song: null, text: "Bu gün əlinə aldığın iş yarımçıq qalmasın. Hər şey istədiyin kimi alınsın." },
-      { id: "dec-7", day: 7, month: "Dekabr", year: 2026, icon: "📸", title: "Bir kadr 📸", song: DEFAULT_SONG, text: "Bu gün qarşına çıxan ən adi, amma xoşuna gələn bir şeyi çək saxla." },
-      { id: "dec-8", day: 8, month: "Dekabr", year: 2026, icon: "🤍", title: "Gülüş", song: null, text: "Sənin o səmimi gülüşün adamın gününü xeyli yumşaldır." },
-      { id: "dec-9", day: 9, month: "Dekabr", year: 2026, icon: "🍰", title: "Şirniyyat kuponu 🍰", song: null, text: "Bu da ikinci kupon: hansı şirniyyatı sevirsənsə, vaxtını sən seçirsən, qalanı məndən." },
-      { id: "dec-10", day: 10, month: "Dekabr", year: 2026, icon: "❄️", title: "İlk ongünlük", song: null, text: "Dekabrın ilk 10 günü bitdi." },
-      { id: "dec-11", day: 11, month: "Dekabr", year: 2026, icon: "🧸", title: "Kiçik bir qonaq 🧸", song: null, isBearDec11: true, text: "Sinəsindəki ürəyə toxun." },
-      { id: "dec-12", day: 12, month: "Dekabr", year: 2026, icon: "🤍", title: "Sadəcə belə 🤍", song: null, text: "Heç bir xüsusi səbəb yoxdur. Yaxşı ki varsan." },
-      { id: "dec-13", day: 13, month: "Dekabr", year: 2026, icon: "🍀", title: "13 rəqəmi 🍀", song: null, text: "Bu gün sənin üçün yaxşı keçsin." },
-      { id: "dec-14", day: 14, month: "Dekabr", year: 2026, icon: "🚶‍♀️", title: "Gəzinti kuponu 🚶‍♀️", song: null, text: "Kupon: tələsmədən gəzmək və hər mövzudan danışmaq." },
-      { id: "dec-15", day: 15, month: "Dekabr", year: 2026, icon: "🎄", title: "Ayın yarısı", song: null, text: "Dekabrın ortası! Əhvalın yüngül olsun." },
-      { id: "dec-16", day: 16, month: "Dekabr", year: 2026, icon: "🌙", title: "Uzaqdan təsir", song: null, text: "Səninlə danışanda adamın özündə də bir sakitlik yaranır." },
-      { id: "dec-17", day: 17, month: "Dekabr", year: 2026, icon: "❄️", title: "Yavaşla", song: null, text: "Bu axşam bir az yavaşla." },
-      { id: "dec-18", day: 18, month: "Dekabr", year: 2026, icon: "✨", title: "Detallar", song: null, text: "Səndəki o kiçik detallar həqiqətən fərqli görünür." },
-      { id: "dec-19", day: 19, month: "Dekabr", year: 2026, icon: "🤍", title: "Mənim ən qiymətlim 🤍", song: null, text: "Bu təqvimi səni düşündüyüm o isti anların balaca bir izi kimi yığdım." },
-      { id: "dec-20", day: 20, month: "Dekabr", year: 2026, icon: "❄️", title: "Qış havası ❄️", song: null, text: "İçəridə isti, çöldə soyuq — bu havanın özünəməxsus bir rahatlığı var." },
-      { id: "dec-21", day: 21, month: "Dekabr", year: 2026, icon: "🌙", title: "Ən uzun gecə", song: null, text: "Bu gecə ilin ən uzun gecəsidir. Bundan sonra günlər uzanacaq." },
-      { id: "dec-22", day: 22, month: "Dekabr", year: 2026, icon: "⏳", title: "Son 9 gün", song: null, text: "Bu il səni tanımaq mənim üçün yaxşı xatirə oldu." },
-      { id: "dec-23", day: 23, month: "Dekabr", year: 2026, icon: "🕰️", title: "Vaxt necə keçir", song: null, text: "Səninlə danışanda vaxtın necə gəlib keçdiyini hiss etmirəm." },
-      { id: "dec-24", day: 24, month: "Dekabr", year: 2026, icon: "🤍", title: "Düz bir ay 🤍", song: null, text: "İlk qutunu açdığımızdan düz bir ay keçdi." },
-      { id: "dec-25", day: 25, month: "Dekabr", year: 2026, icon: "✨", title: "İşıqlar ✨", song: null, text: "Şəhərdə nə qədər işıq yansa da, mənim üçün ən aydın nöqtə sənin səsinlə başlayan o kiçik sakitlikdir." },
-      { id: "dec-26", day: 26, month: "Dekabr", year: 2026, icon: "❄️", title: "Son 5 gün", song: null, text: "Yüngül gir yeni ilə." },
-      { id: "dec-27", day: 27, month: "Dekabr", year: 2026, icon: "🌙", title: "Bir arzu 🌙", song: null, text: "Gələn ildən ən çox nə istəyirsən?" },
-      { id: "dec-28", day: 28, month: "Dekabr", year: 2026, icon: "⏳", title: "Geri sayım", song: null, text: "Hər günün kiçik bir dadını çıxar." },
-      { id: "dec-29", day: 29, month: "Dekabr", year: 2026, icon: "💭", title: "Son 2 gün", song: null, text: "Yaxşılarını yadda saxla." },
-      { id: "dec-30", day: 30, month: "Dekabr", year: 2026, icon: "✨", title: "Sabaha qədər", song: null, text: "Sabah yekunlaşdırırıq." },
-      { id: "dec-31", day: 31, month: "Dekabr", year: 2026, icon: "🥂", title: "Yeni ilin mübarək! 🥂", song: null, text: "38 gün belə bitdi. Yeni il sənə ən yaxşısını gətirsin! ✨" }
+      { id: "nov-24", day: 24, month: "Noyabr", year: 2026, art: "🏡", title: "İlk qutu açıldı 🤍", song: DEFAULT_SONG, text: "Hə, bax başlandı. Heç nəyi böyütmürəm, sadəcə 38 gün hər gün bura kiçik bir şey qoyacam. Ümid edirəm açanda üzündə balaca da olsa bir gülüş olar." },
+      { id: "nov-25", day: 25, month: "Noyabr", year: 2026, art: "❄️", title: "Sakit not", song: null, text: "Bu gün mahnı qoymadım. Bəzən səs olmayanda sözlər daha yaxşı eşidilir. Özündən muğayat ol, soyuqda çox qalma." },
+      { id: "nov-26", day: 26, month: "Noyabr", year: 2026, art: "☕", title: "Kofe bəhanəsi ☕", song: DEFAULT_SONG, text: "Hava soyuqlaşanda kofe içməyin həmişə bir bəhanəsi tapılır. Bunu say kiçik kupon kimi: istədiyin vaxt bir kofe borcum olsun." },
+      { id: "nov-27", day: 27, month: "Noyabr", year: 2026, art: "🌆", title: "Axşamüstü", song: "song1.mp3", text: "Gün boyu o qədər boş-boş iş olur ki, axşam iki kəlmə normal danışmaq adamı xeyli yüngülləşdirir." },
+      { id: "nov-28", day: 28, month: "Noyabr", year: 2026, art: "💌", title: "İki seçim 🤍", song: "song2.mp3", isTwoChoice: true, text: "Bu gün adi cümlə qoymadım. İkisindən birini seç — hərəsinin altında balaca bir şey gizlənib.", secretText: "Bəzən gün ərzində ağlıma gələn ilk şey sənsən, amma bunu heç vaxt səs-küylə demirəm — elə belə qalması daha xoşuma gəlir.", eveningText: "Soyuq havada səninlə danışmaq adamın içindəki o narahatlığı sakitləşdirir. Yaxşı ki varsan 🤍" },
+      { id: "nov-29", day: 29, month: "Noyabr", year: 2026, art: "✨", title: "Təbii hal ✨", song: null, isSealedNote: true, text: "Səndə ən xoşuma gələn şey o rahat, özün kimi olmağındır. Heç nəyi oynamırmış kimi görünürsən, o da adama yaxşı təsir edir.", sealedReveal: "Nə vaxt ürəyin sıxılsa və ya günün ağır keçsə, bil ki sənin rahatlığın və gülüşün hər zaman burda dəyərli görünür. Yaxşı ki varsan 🤍" },
+      { id: "nov-30", day: 30, month: "Noyabr", year: 2026, art: "🎄", title: "Noyabrın sonu", song: DEFAULT_SONG, text: "Noyabr da belə getdi. Sabahdan dekabr başlayır — ilin ən səs-küylü, bir az da şirin ayı." },
+      { id: "dec-1", day: 1, month: "Dekabr", year: 2026, art: "✨", title: "Dekabr gəldi ✨", song: DEFAULT_SONG, text: "Xoş gəldin dekabr. İşıqlar, soyuq külək, isti çay... Bu ay sənə düşərli gəlsin, planladığın işlər rahat getsin." },
+      { id: "dec-2", day: 2, month: "Dekabr", year: 2026, art: "⛄", title: "Bir az zarafat 😌", song: null, text: "Bu gün özünü yormaq yoxdur. Əgər kimsə əsəblərini korlasa, de ki «vaxtim yoxdur» — ən yaxşı taktika budur." },
+      { id: "dec-3", day: 3, month: "Dekabr", year: 2026, art: "🤍", title: "Dekabrın üçü 🤍", song: "song4.mp3", hasHugButton: true, hugMessage: "Çöldə külək nə qədər sərin olsa da, sənin o sakit gülüşün bəsdir ki, adamın içi isinsin. Özündən muğayat ol, bu axşam da bir az sənin kimi gözəl keçsin ✨", text: "Bəzən günün bütün yorğunluğunu bircə mesajın, ya da ağlıma düşən o sakit gülüşün aparır. Dekabr soyuq keçə bilər, amma sən varsansa, adamın içi həmişə isti qalır." },
+      { id: "dec-4", day: 4, month: "Dekabr", year: 2026, art: "❄️", title: "Dərin nəfəs", song: null, text: "Bəzən insan heç nə etmədən də yorulur. Bu gün özünə bir az vaxt ayır, telefonu bir kənara qoy." },
+      { id: "dec-5", day: 5, month: "Dekabr", year: 2026, art: "🧣", title: "Soyuq hava 🧣", song: DEFAULT_SONG, text: "Qalın geyin, sonra «üşüdüm» deyib şikayət eləmə. Bu xəbərdarlıq idi." },
+      { id: "dec-6", day: 6, month: "Dekabr", year: 2026, art: "⭐", title: "Uğur olsun", song: null, text: "Bu gün əlinə aldığın iş yarımçıq qalmasın. Hər şey istədiyin kimi alınsın." },
+      { id: "dec-7", day: 7, month: "Dekabr", year: 2026, art: "📸", title: "Bir kadr 📸", song: DEFAULT_SONG, text: "Bu gün qarşına çıxan ən adi, amma xoşuna gələn bir şeyi çək saxla. Mənə atsan da olar, atmasan da." },
+      { id: "dec-8", day: 8, month: "Dekabr", year: 2026, art: "🤍", title: "Gülüş", song: null, text: "Sənin o səmimi gülüşün adamın gününü xeyli yumşaldır. Bunu tez-tez elə, yaraşır." },
+      { id: "dec-9", day: 9, month: "Dekabr", year: 2026, art: "🍰", title: "Şirniyyat kuponu 🍰", song: null, text: "Bu da ikinci kupon: hansı şirniyyatı sevirsənsə, vaxtını sən seçirsən, qalanı məndən." },
+      { id: "dec-10", day: 10, month: "Dekabr", year: 2026, art: "❄️", title: "İlk ongünlük", song: null, text: "Dekabrın ilk 10 günü bitdi. Göz açıb yumunca ayın yarısına çatacağıq." },
+      { id: "dec-11", day: 11, month: "Dekabr", year: 2026, art: "🧸", title: "Kiçik bir qonaq 🧸", song: null, isBearDec11: true, text: "Ayıcığın ürəyinə toxun." },
+      { id: "dec-12", day: 12, month: "Dekabr", year: 2026, art: "🤍", title: "Sadəcə belə 🤍", song: null, text: "Heç bir xüsusi səbəb yoxdur. Sadəcə yaxşı ki varsan, bu təqvim də onun kiçik bəhanəsidir." },
+      { id: "dec-13", day: 13, month: "Dekabr", year: 2026, art: "🍀", title: "13 rəqəmi 🍀", song: null, text: "Kim nə deyir desin, 13 pis rəqəm deyil. Bu gün sənin üçün yaxşı keçsin." },
+      { id: "dec-14", day: 14, month: "Dekabr", year: 2026, art: "🚶‍♀️", title: "Gəzinti kuponu 🚶‍♀️", song: null, text: "Kupon: tələsmədən, ayaqlar yorulana qədər gəzmək və hər mövzudan danışmaq. Vaxtını özün deyərsən." },
+      { id: "dec-15", day: 15, month: "Dekabr", year: 2026, art: "🎄", title: "Ayın yarısı", song: null, text: "Dekabrın ortası! Artıq hər yerdə Yeni il havası var, sənin də əhvalın yüngül olsun." },
+      { id: "dec-16", day: 16, month: "Dekabr", year: 2026, art: "🌙", title: "Uzaqdan təsir", song: null, text: "Maraqlıdır, bəzi adamlarla danışanda adamın özündə də bir sakitlik yaranır. Sən də eləsən." },
+      { id: "dec-17", day: 17, month: "Dekabr", year: 2026, art: "🦌", title: "Yavaşla", song: null, text: "Hər şeyi eyni anda çatdırmağa çalışma. Bu axşam bir az yavaşla." },
+      { id: "dec-18", day: 18, month: "Dekabr", year: 2026, art: "✨", title: "Detallar", song: null, text: "Səndəki o kiçik detallara fikir vermək, səliqə və zövq — həqiqətən fərqli görünür." },
+      { id: "dec-19", day: 19, month: "Dekabr", year: 2026, art: "🤍", title: "Mənim ən qiymətlim 🤍", song: null, text: "Bəzi şeyləri qutuya qoyub vermək olmur, çünki elə özün mənim üçün ən böyük hədiyyəsən. Bu təqvimi də səni düşündüyüm o isti anların balaca bir izi kimi yığdım." },
+      { id: "dec-20", day: 20, month: "Dekabr", year: 2026, art: "🕯️", title: "Qış havası ❄️", song: null, text: "İçəridə isti, çöldə soyuq — bu havanın özünəməxsus bir rahatlığı var." },
+      { id: "dec-21", day: 21, month: "Dekabr", year: 2026, art: "🌙", title: "Ən uzun gecə", song: null, text: "Bu gecə ilin ən uzun gecəsidir. Amma bundan sonra günlər yavaş-yavaş uzanacaq." },
+      { id: "dec-22", day: 22, month: "Dekabr", year: 2026, art: "⏳", title: "Son 9 gün", song: null, text: "İlin bitməyinə az qalıb. Bu il səni tanımaq mənim üçün yaxşı xatirə oldu." },
+      { id: "dec-23", day: 23, month: "Dekabr", year: 2026, art: "🕰️", title: "Vaxt necə keçir", song: null, text: "Səninlə danışanda vaxtın necə gəlib keçdiyini çox vaxt hiss etmirəm." },
+      { id: "dec-24", day: 24, month: "Dekabr", year: 2026, art: "🤍", title: "Düz bir ay 🤍", song: null, text: "İlk qutunu açdığımızdan düz bir ay keçdi. Ürəyindən keçən yaxşı şeylər tezliklə olsun." },
+      { id: "dec-25", day: 25, month: "Dekabr", year: 2026, art: "✨", title: "İşıqlar ✨", song: null, text: "Şəhərdə nə qədər işıq yansa da, mənim üçün ən aydın nöqtə sənin səsinlə başlayan o kiçik sakitlikdir. Bu axşam da elə sənin kimi gözəl olsun." },
+      { id: "dec-26", day: 26, month: "Dekabr", year: 2026, art: "❄️", title: "Son 5 gün", song: null, text: "Bu ilin ağırlığını özünlə gələn ilə aparma. Yüngül gir yeni ilə." },
+      { id: "dec-27", day: 27, month: "Dekabr", year: 2026, art: "🌙", title: "Bir arzu 🌙", song: null, text: "Gələn ildən ən çox nə istəyirsən? Ağlında birini tut, qoy öz vaxtında gəlsin." },
+      { id: "dec-28", day: 28, month: "Dekabr", year: 2026, art: "⏳", title: "Geri sayım", song: null, text: "İlin son günləridir. Hər günün kiçik bir dadını çıxarmağa çalış." },
+      { id: "dec-29", day: 29, month: "Dekabr", year: 2026, art: "💭", title: "Son 2 gün", song: null, text: "Bu il sənə nə verdi, nəyi öyrətdi — bircə dəqiqə düşün, yaxşılarını yadda saxla." },
+      { id: "dec-30", day: 30, month: "Dekabr", year: 2026, art: "✨", title: "Sabaha qədər", song: null, text: "38 günün sonuna cəmi bir gün qaldı. Sabah yekunlaşdırırıq." },
+      { id: "dec-31", day: 31, month: "Dekabr", year: 2026, art: "🥂", title: "Yeni ilin mübarək! 🥂", song: null, text: "38 gün belə bitdi. Yeni il sənə can sağlığı, bol-bol rahatlıq, gülməli anlar və ürəyindən keçən hər şeyin ən yaxşısını gətirsin! ✨" }
     ];
 
-    const colors = ["c-red", "c-cream", "c-green", "c-gold"];
-    const shelfEl = document.getElementById("shelf");
+    const SECRET_JAN_1 = {
+      id: "jan-1-2027", day: 1, month: "Yanvar", year: 2027, art: "2027", isSecretJan1: true,
+      title: "2027 — Səninlə 🤍", song: null,
+      text: "Hərkəs yeni ilə, sən illərimə.\n\nBu vaxta qədər özümü saxladığım nə varsa, bax burda açılır: sən mənim üçün sadəcə bir günün, bir ayın ya da bir ilin adamı deyilsən. Yeni il xoş gəlsin, amma ən gözəli sənin olduğun hər gün olsun."
+    };
+
+    const STORAGE_KEY = "winter_cabin_opened_v1";
+    const shutters = ["#c53b33", "#2b6e4e", "#a82924", "#355e7a", "#b6482b"];
+
+    function getOpened() {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '["dec-20"]')); }
+      catch { return new Set(["dec-20"]); }
+    }
+    function saveOpened(set) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); } catch {}
+    }
+    function getTodayStart() {
+      const n = new Date();
+      return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    }
+    function entryDate(e) {
+      return new Date(e.year, e.month === "Noyabr" ? 10 : (e.month === "Dekabr" ? 11 : 0), e.day);
+    }
+    function isUnlocked(e, today) {
+      if (e.isSecretJan1) return getOpened().has("dec-31") && entryDate(e) <= today;
+      return entryDate(e) <= today;
+    }
+
+    const gridEl = document.getElementById("grid");
     const modalEl = document.getElementById("modal");
+    const modalCardEl = document.getElementById("modalCard");
     const mDateEl = document.getElementById("mDate");
     const mTitleEl = document.getElementById("mTitle");
     const mTextEl = document.getElementById("mText");
     const mAudioEl = document.getElementById("mAudio");
     const mChoiceEl = document.getElementById("mChoice");
+    const mSealedEl = document.getElementById("mSealed");
     const mHugEl = document.getElementById("mHug");
     const mBearEl = document.getElementById("mBear");
     const choiceOutEl = document.getElementById("choiceOut");
+    const sealOutEl = document.getElementById("sealOut");
     const hugOutEl = document.getElementById("hugOut");
     const bearOutEl = document.getElementById("bearOut");
 
-    const now = new Date();
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     let activeEntry = null;
 
-    function isUnlocked(e) {
-      const d = new Date(e.year, e.month === "Noyabr" ? 10 : 11, e.day);
-      return d <= todayStart;
+    function buildGrid() {
+      gridEl.innerHTML = "";
+      const today = getTodayStart();
+      const opened = getOpened();
+      const list = opened.has("dec-31") ? [...ENTRIES, SECRET_JAN_1] : ENTRIES;
+
+      list.forEach((entry, idx) => {
+        const unlocked = isUnlocked(entry, today);
+        const isOpened = opened.has(entry.id);
+
+        const slot = document.createElement("div");
+        slot.className = "win-slot";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "win-btn" + (isOpened ? " opened" : "");
+        btn.disabled = !unlocked;
+        btn.style.setProperty("--shutter", shutters[idx % shutters.length]);
+
+        btn.innerHTML = `
+          <div class="win-frame">
+            <div class="win-snow-cap"></div>
+            <div class="win-inner">
+              <div class="win-inner-art">${unlocked ? entry.art : "🔒"}</div>
+              <div class="win-inner-label">${unlocked ? "Açıldı" : "Kilidli"}</div>
+            </div>
+            <div class="win-door">
+              <div class="win-num">${entry.day}</div>
+              <div class="win-art">${unlocked ? entry.art : "🔒"}</div>
+              <div class="win-month">${entry.month.slice(0, 3)}</div>
+            </div>
+          </div>
+        `;
+
+        btn.addEventListener("click", () => {
+          btn.classList.add("opened");
+          const set = getOpened();
+          const hadDec31 = set.has("dec-31");
+          set.add(entry.id);
+          saveOpened(set);
+          openModal(entry);
+          if (!hadDec31 && entry.id === "dec-31") buildGrid();
+        });
+
+        slot.appendChild(btn);
+        gridEl.appendChild(slot);
+      });
     }
 
-    ENTRIES.forEach((entry, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const unlocked = isUnlocked(entry);
-      btn.className = `slot ${colors[idx % colors.length]}`;
-      btn.disabled = !unlocked;
-      btn.innerHTML = `
-        <span class="ribbon"></span>
-        <span class="slot-icon">${unlocked ? entry.icon : "🔒"}</span>
-        <div>
-          <div class="slot-day">${entry.day}</div>
-          <div class="slot-month">${entry.month.slice(0, 3)}</div>
-        </div>
-      `;
-      btn.addEventListener("click", () => openEntry(entry));
-      shelfEl.appendChild(btn);
-    });
-
-    function openEntry(entry) {
+    function openModal(entry) {
       activeEntry = entry;
+      modalCardEl.classList.toggle("jan1", Boolean(entry.isSecretJan1));
       mDateEl.textContent = `✦ ${entry.day} ${entry.month} · ${entry.year}`;
       mTitleEl.textContent = entry.title;
       mTextEl.textContent = entry.text;
 
       mChoiceEl.classList.toggle("active", Boolean(entry.isTwoChoice));
       choiceOutEl.style.display = "none";
+
+      mSealedEl.classList.toggle("active", Boolean(entry.isSealedNote));
+      sealOutEl.style.display = "none";
 
       mHugEl.classList.toggle("active", Boolean(entry.hasHugButton));
       hugOutEl.style.display = "none";
@@ -354,16 +639,13 @@
       modalEl.classList.add("open");
     }
 
-    document.getElementById("closeModal").addEventListener("click", () => {
+    function closeModal() {
       modalEl.classList.remove("open");
       mAudioEl.pause();
-    });
-    modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) {
-        modalEl.classList.remove("open");
-        mAudioEl.pause();
-      }
-    });
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeModal(); });
 
     document.getElementById("btnSecret").addEventListener("click", () => {
       if (!activeEntry?.secretText) return;
@@ -375,14 +657,59 @@
       choiceOutEl.style.display = "block";
       choiceOutEl.textContent = activeEntry.eveningText;
     });
+    document.getElementById("btnSeal").addEventListener("click", () => {
+      if (!activeEntry?.sealedReveal) return;
+      sealOutEl.style.display = "block";
+      sealOutEl.textContent = activeEntry.sealedReveal;
+    });
     document.getElementById("btnHug").addEventListener("click", () => {
       if (!activeEntry?.hugMessage) return;
       hugOutEl.style.display = "block";
       hugOutEl.textContent = activeEntry.hugMessage;
     });
-    document.getElementById("btnBear").addEventListener("click", () => {
+    document.getElementById("bearSvg").addEventListener("click", () => {
       bearOutEl.style.display = "block";
     });
+
+    /* Snowfall */
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(95, Math.floor(canvas.width / 14));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 3.2,
+        vy: 0.7 + Math.random() * 1.4,
+        vx: -0.4 + Math.random() * 0.8,
+        a: 0.35 + Math.random() * 0.55
+      }));
+    }
+
+    function tickSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.y * 0.015) * 0.35;
+        if (f.y > canvas.height) { f.y = -8; f.x = Math.random() * canvas.width; }
+        if (f.x < 0) f.x = canvas.width;
+        if (f.x > canvas.width) f.x = 0;
+        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(tickSnow);
+    }
+
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+    tickSnow();
+    buildGrid();
   </script>
 </body>
 </html>
